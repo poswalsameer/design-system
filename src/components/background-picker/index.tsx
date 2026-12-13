@@ -28,7 +28,7 @@ export function BackgroundPicker() {
           onClick={() => setTheme(theme.id)}
           className={cn(
             "group flex cursor-pointer flex-col gap-3 border border-border p-3 text-left",
-            "transition-[border-color,background-color,scale] duration-150 ease-out active:scale-(--press-scale) active:duration-(--motion-duration-press)",
+            "transition-press active:scale-(--press-scale)",
             "outline-none focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-ring",
             "hover:border-border-strong hover:bg-surface-subtle aria-pressed:border-border-strong aria-pressed:bg-surface-subtle"
           )}

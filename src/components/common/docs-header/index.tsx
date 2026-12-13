@@ -21,12 +21,10 @@ export function DocsHeader({
           {eyebrow}
         </div>
       )}
-      <h1 className="animate-blur-in text-2xl font-medium tracking-tight text-foreground">
-        {title}
-      </h1>
+      <h1 className="text-2xl font-medium tracking-tight text-foreground">{title}</h1>
       <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-end sm:justify-between sm:gap-10">
         <div className="flex min-w-0 flex-col gap-3">
-          <p className="max-w-xl animate-blur-in text-sm text-pretty text-foreground-secondary [animation-delay:40ms] md:text-base">
+          <p className="max-w-xl text-sm text-pretty text-foreground-secondary md:text-base">
             {description}
           </p>
           {children}

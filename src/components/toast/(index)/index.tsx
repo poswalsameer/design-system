@@ -44,11 +44,11 @@ function Toaster({ toastOptions, ...props }: ToasterProps) {
           warning: "[&_[data-icon]]:text-warning",
           error: "[&_[data-icon]]:text-danger",
           actionButton:
-            "inline-flex h-7 shrink-0 cursor-pointer items-center bg-primary px-2.5 text-xs font-medium text-primary-foreground transition-colors hover:bg-primary-hover",
+            "inline-flex h-7 shrink-0 cursor-pointer items-center bg-primary px-2.5 text-xs font-medium text-primary-foreground transition-press hover:bg-primary-hover active:scale-(--press-scale)",
           cancelButton:
-            "inline-flex h-7 shrink-0 cursor-pointer items-center bg-surface px-2.5 text-xs font-medium text-foreground transition-colors hover:bg-surface-hover",
+            "inline-flex h-7 shrink-0 cursor-pointer items-center bg-surface px-2.5 text-xs font-medium text-foreground transition-press hover:bg-surface-hover active:scale-(--press-scale)",
           closeButton:
-            "absolute -top-2 -left-2 flex size-5 cursor-pointer items-center justify-center border border-border bg-popover text-muted-foreground transition-colors hover:text-foreground",
+            "absolute -top-2 -left-2 flex size-5 cursor-pointer items-center justify-center border border-border bg-popover text-muted-foreground transition-press hover:text-foreground active:scale-(--press-scale-icon)",
           ...toastOptions?.classNames,
         },
       }}

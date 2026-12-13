@@ -101,7 +101,7 @@ export default async function OverviewPage() {
             <Link
               key={link.href}
               href={link.href}
-              className="block p-4 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-surface-subtle"
+              className="block p-4 text-sm font-medium text-foreground transition-colors hover:bg-surface-subtle active:bg-surface"
             >
               {link.title}
             </Link>
@@ -121,7 +121,7 @@ export default async function OverviewPage() {
             <Link
               key={doc.slug}
               href={`/components/${doc.slug}`}
-              className="flex flex-col gap-1 p-4 transition-colors duration-150 hover:bg-surface-subtle"
+              className="flex flex-col gap-1 p-4 transition-colors hover:bg-surface-subtle active:bg-surface"
             >
               <span className="text-sm font-medium text-foreground">{doc.name}</span>
               <span className="line-clamp-2 text-xs text-muted-foreground">{doc.description}</span>

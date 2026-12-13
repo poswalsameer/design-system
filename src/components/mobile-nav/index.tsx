@@ -19,7 +19,7 @@ export function MobileNav() {
         type="button"
         popoverTarget={MENU_ID}
         aria-label="Menu"
-        className="-mr-2 inline-flex size-9 cursor-pointer items-center justify-center text-muted-foreground transition-[color,scale] duration-150 ease-out hover:text-foreground active:scale-(--press-scale-icon) active:duration-(--motion-duration-press)"
+        className="-mr-2 inline-flex size-9 cursor-pointer items-center justify-center text-muted-foreground transition-press hover:text-foreground active:scale-(--press-scale-icon)"
       >
         <MenuIcon className="size-[18px] [body:has(#mobile-nav:popover-open)_&]:hidden" />
         <XIcon className="hidden size-[18px] [body:has(#mobile-nav:popover-open)_&]:block" />

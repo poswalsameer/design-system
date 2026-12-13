@@ -16,6 +16,11 @@ import { getComponentDoc } from "@/helpers/component-docs"
 import { CodeBlock } from "@/components/code-block/(index)"
 import { DocsHeader } from "@/components/common/docs-header"
 
+// Every component page is built from `slug`, so the route can't share one App Shell
+// across links. Opting out of instant-navigation validation silences that insight;
+// the pages are still fully prerendered (see generateStaticParams).
+export const instant = false
+
 export function generateStaticParams() {
   return COMPONENT_DOCS.map((doc) => ({ slug: doc.slug }))
 }

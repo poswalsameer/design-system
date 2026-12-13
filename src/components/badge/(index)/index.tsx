@@ -7,7 +7,7 @@ import { cn } from "@/helpers/cn"
 const badgeVariants = cva(
   [
     "inline-flex w-fit shrink-0 items-center gap-1.5 border border-transparent font-medium whitespace-nowrap",
-    "transition-colors duration-150 ease-out",
+    "transition-colors",
     "outline-none focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-ring",
     "[&>svg]:pointer-events-none [&>svg]:size-3",
   ],

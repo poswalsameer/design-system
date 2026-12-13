@@ -11,7 +11,7 @@ export function Pager({ slug }: { slug: string }) {
       {previous ? (
         <Link
           href={`/components/${previous.slug}`}
-          className="flex flex-col gap-1 px-6 py-6 transition-colors duration-150 hover:bg-surface-subtle"
+          className="flex flex-col gap-1 px-6 py-6 transition-colors hover:bg-surface-subtle active:bg-surface"
         >
           <span className="text-xs text-subtle-foreground">Previous</span>
           <span className="font-medium text-foreground">{previous.name}</span>
@@ -22,7 +22,7 @@ export function Pager({ slug }: { slug: string }) {
       {next ? (
         <Link
           href={`/components/${next.slug}`}
-          className="flex flex-col items-end gap-1 border-l border-border px-6 py-6 transition-colors duration-150 hover:bg-surface-subtle"
+          className="flex flex-col items-end gap-1 border-l border-border px-6 py-6 transition-colors hover:bg-surface-subtle active:bg-surface"
         >
           <span className="text-xs text-subtle-foreground">Next</span>
           <span className="font-medium text-foreground">{next.name}</span>

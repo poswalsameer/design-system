@@ -40,10 +40,9 @@ export default function MotionPage() {
         </div>
         <Prose>
           <p>
-            <Mono>
-              transition-[scale] duration-150 ease-out active:scale-(--press-scale)
-              active:duration-(--motion-duration-press)
-            </Mono>
+            <Mono>transition-press active:scale-(--press-scale)</Mono>. The{" "}
+            <Mono>transition-press</Mono> utility eases color changes, presses with the strong
+            ease-out, and shortens the press-in to 100ms.
           </p>
         </Prose>
       </Section>
@@ -51,7 +50,7 @@ export default function MotionPage() {
       <Section
         id="blur-in"
         title="Blur-fade entrance"
-        description="Two strengths. Page entrance: a 6px blur and 6px rise over 400ms, staggered 40ms apart. It is seen once, so it can take its time. Tab content: a 2px blur and 4px rise over 240ms (animate-content-in), because it is seen dozens of times."
+        description="A 6px blur and 6px rise over 400ms, staggered 40ms apart. Use it for one-off entrances only (a hero, a first load). Never on page navigation or tab changes: anything seen dozens of times a session switches instantly."
       >
         <div data-md-ignore>
           <BlurInReplay />
@@ -83,16 +82,28 @@ export default function MotionPage() {
           <ul>
             <li>
               Animate only <Mono>opacity</Mono>, <Mono>transform</Mono>/<Mono>scale</Mono> and{" "}
-              <Mono>filter</Mono>. Never animate layout.
+              <Mono>filter</Mono>. Never animate layout (width, height, padding).
+            </li>
+            <li>
+              Hover and color changes use <Mono>ease</Mono>. Press, enter and exit use the strong{" "}
+              <Mono>ease-out</Mono>. Movement across the screen uses <Mono>ease-in-out</Mono>.
             </li>
             <li>
               Never use <Mono>ease-in</Mono>: it starts slowly, at exactly the moment the user is
               watching.
             </li>
-            <li>Keep UI animation under 300ms. Only rare page-load entrances may take longer.</li>
+            <li>Keep UI animation under 300ms. Only rare one-off entrances may take longer.</li>
             <li>
-              Don&apos;t animate keyboard-triggered or high-frequency actions (command palettes,
-              list navigation).
+              Don&apos;t animate keyboard-triggered or high-frequency actions: tab changes, page
+              navigation, command palettes, list navigation.
+            </li>
+            <li>
+              Every pressable element gives feedback. Buttons and icons scale; surfaces wider than a
+              button darken with <Mono>active:bg-surface</Mono>, because scaling them looks wobbly.
+            </li>
+            <li>
+              Cross-fades between two states (icons, labels) add a 2px blur and a slight scale so
+              they read as one thing changing.
             </li>
             <li>
               No overshoot or bounce. Springs for future gesture-driven components (sheets, drag)

@@ -24,7 +24,7 @@ export function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
                 onClick={onNavigate}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "px-3 py-1 text-sm transition-colors duration-150",
+                  "px-3 py-1 text-sm transition-colors",
                   "outline-none focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-ring",
                   active
                     ? "text-foreground underline underline-offset-2"

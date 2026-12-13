@@ -13,7 +13,7 @@ export const SCROLL_AREA_DOC: ComponentDoc = {
   ],
   guidelines: [
     "Native scrollbars are already styled thin by `sp-theme.css`. Use ScrollArea for fixed-height panels (sidebars, menus, lists), where you want the scrollbar to fade in and look the same in every browser.",
-    "The thumb fades in on hover or scroll (150ms), then hides 600ms after you stop. It widens from 4px to 6px under the pointer, so it's easy to grab.",
+    "The thumb fades in on hover or scroll (150ms), then hides 600ms after you stop. It widens from 4px to 6px under the pointer, so it's easy to grab. The growth uses `scale`, not width, so it never triggers layout.",
     "Scrolling stays native: wheel, touch, keyboard and momentum all work as usual. Give the root a fixed height (or `h-full` inside a sized parent).",
   ],
   props: [

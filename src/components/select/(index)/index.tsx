@@ -33,7 +33,7 @@ function SelectTrigger({
       className={cn(
         "group flex w-full cursor-pointer items-center justify-between gap-2 border border-input bg-transparent px-3 text-sm whitespace-nowrap text-foreground",
         "data-[size=md]:h-9 data-[size=sm]:h-8 data-[size=sm]:text-xs",
-        "transition-colors duration-150 ease-out outline-none",
+        "transition-colors outline-none",
         "hover:border-border-strong focus-visible:border-ring data-[state=open]:border-ring",
         "data-[placeholder]:text-subtle-foreground aria-invalid:border-danger",
         "disabled:cursor-not-allowed disabled:opacity-50",
@@ -45,7 +45,7 @@ function SelectTrigger({
     >
       {children}
       <SelectPrimitive.Icon asChild>
-        <ChevronDownIcon className="text-muted-foreground transition-transform duration-150 ease-out group-data-[state=open]:rotate-180" />
+        <ChevronDownIcon className="text-muted-foreground transition-transform duration-150 ease-in-out group-data-[state=open]:rotate-180" />
       </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
   )

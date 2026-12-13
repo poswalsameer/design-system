@@ -66,7 +66,7 @@ function DialogContent({
             data-slot="dialog-close"
             className={cn(
               "absolute top-4 right-4 inline-flex size-7 cursor-pointer items-center justify-center text-muted-foreground",
-              "transition-[color,scale] duration-150 ease-out hover:text-foreground active:scale-(--press-scale-icon) active:duration-(--motion-duration-press)",
+              "transition-press hover:text-foreground active:scale-(--press-scale-icon)",
               "outline-none focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-ring"
             )}
           >

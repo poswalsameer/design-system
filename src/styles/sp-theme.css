@@ -84,17 +84,21 @@
   --ease-out: var(--motion-ease-out);
   --ease-in-out: var(--motion-ease-in-out);
 
+  /* Hover and color changes ease; only press, enter and exit use the strong ease-out. */
+  --default-transition-timing-function: ease;
+  --default-transition-duration: var(--motion-duration-fast);
+
   --container-page: var(--container-page);
 
   --animate-pop-in: sp-pop-in var(--motion-duration-popover) var(--motion-ease-out) both;
   --animate-pop-out: sp-pop-out var(--motion-duration-exit) var(--motion-ease-out) both;
   --animate-tooltip-in: sp-pop-in var(--motion-duration-tooltip) var(--motion-ease-out) both;
+  --animate-tooltip-out: sp-fade-out var(--motion-duration-tooltip-exit) var(--motion-ease-out) both;
   --animate-dialog-in: sp-pop-in var(--motion-duration-modal) var(--motion-ease-out) both;
   --animate-dialog-out: sp-pop-out var(--motion-duration-fast) var(--motion-ease-out) both;
   --animate-fade-in: sp-fade-in var(--motion-duration-modal) var(--motion-ease-out) both;
   --animate-fade-out: sp-fade-out var(--motion-duration-fast) var(--motion-ease-out) both;
   --animate-blur-in: sp-blur-in var(--motion-duration-enter) var(--motion-ease-out) both;
-  --animate-content-in: sp-content-in var(--motion-duration-content) var(--motion-ease-out) both;
 
   /* Movement is multiplied by --motion-amount (1, or 0 under reduced motion). */
   @keyframes sp-pop-in {
@@ -127,12 +131,20 @@
       transform: translateY(calc(6px * var(--motion-amount, 1)));
     }
   }
-  @keyframes sp-content-in {
-    from {
-      opacity: 0;
-      filter: blur(calc(2px * var(--motion-amount, 1)));
-      transform: translateY(calc(4px * var(--motion-amount, 1)));
-    }
+}
+
+/*
+ * Pressable controls: colors ease on hover, scale presses with the strong
+ * ease-out. Press-in is faster than release (100ms vs 150ms).
+ */
+@utility transition-press {
+  transition-property:
+    color, background-color, border-color, outline-color, text-decoration-color, scale;
+  transition-timing-function: ease, ease, ease, ease, ease, var(--motion-ease-out);
+  transition-duration: var(--motion-duration-fast);
+
+  &:active {
+    transition-duration: var(--motion-duration-press);
   }
 }
 

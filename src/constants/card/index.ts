@@ -12,7 +12,7 @@ export const CARD_DOC: ComponentDoc = {
   ],
   guidelines: [
     "Cards are bordered, not shadowed. Depth comes from the rule, not elevation.",
-    "Use `interactive` when the whole card is a link. It fills with the subtle surface tint on hover.",
+    "Use `interactive` when the whole card is a link. It fills with the subtle surface tint on hover and darkens on press. Wide surfaces darken instead of scaling, since scaling them looks wobbly.",
     "Use `filled` for nested cards or callouts on a busy background.",
   ],
   props: [{ prop: "variant", values: "default · interactive · filled", default: "default" }],

@@ -8,7 +8,7 @@ const cardVariants = cva("flex flex-col gap-4 border p-6 text-card-foreground", 
     variant: {
       default: "border-border bg-card",
       interactive:
-        "border-border bg-card transition-colors duration-150 ease-out hover:bg-surface-subtle has-[a:focus-visible]:outline-1 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-ring",
+        "border-border bg-card transition-colors hover:bg-surface-subtle active:bg-surface has-[a:focus-visible]:outline-1 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-ring",
       filled: "border-transparent bg-surface",
     },
   },

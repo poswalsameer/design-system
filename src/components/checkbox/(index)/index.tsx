@@ -12,7 +12,7 @@ function Checkbox({ className, ...props }: React.ComponentProps<typeof CheckboxP
       data-slot="checkbox"
       className={cn(
         "peer group size-4 shrink-0 cursor-pointer border border-border-strong bg-transparent",
-        "transition-[background-color,border-color,scale] duration-150 ease-out active:scale-(--press-scale-icon) active:duration-(--motion-duration-press)",
+        "transition-press active:scale-(--press-scale-icon)",
         "outline-none focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-ring",
         "hover:border-muted-foreground",
         "data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground",
@@ -25,7 +25,7 @@ function Checkbox({ className, ...props }: React.ComponentProps<typeof CheckboxP
     >
       <CheckboxPrimitive.Indicator
         data-slot="checkbox-indicator"
-        className="flex items-center justify-center text-current"
+        className="flex items-center justify-center text-current transition-[opacity,scale] duration-100 ease-out starting:opacity-0 motion-safe:starting:scale-[0.8]"
       >
         <CheckIcon strokeWidth={3} className="size-3 group-data-[state=indeterminate]:hidden" />
         <MinusIcon

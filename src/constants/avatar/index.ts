@@ -6,7 +6,7 @@ export const AVATAR_DOC: ComponentDoc = {
   description: "A person or entity, as an image with an initials fallback.",
   registry: "avatar",
   files: ["avatar/(index)/index.tsx"],
-  demos: [{ name: "avatar-default", title: "Sizes and groups" }],
+  demos: [{ name: "avatar-default", title: "Sizes and fallback" }],
   guidelines: [
     "Avatars are square, like everything else in the system. There is no circle option.",
     "Always pass a fallback of 1–2 initials.",

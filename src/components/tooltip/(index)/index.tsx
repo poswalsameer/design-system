@@ -44,7 +44,7 @@ function TooltipContent({
         sideOffset={sideOffset}
         className={cn(
           "z-50 w-fit max-w-xs border border-border bg-popover px-2 py-1 text-sm text-balance text-popover-foreground",
-          "origin-(--radix-tooltip-content-transform-origin) animate-tooltip-in data-[state=instant-open]:animate-none data-[state=closed]:animate-pop-out",
+          "origin-(--radix-tooltip-content-transform-origin) animate-tooltip-in data-[state=instant-open]:animate-none data-[state=closed]:animate-tooltip-out",
           "data-[side=bottom]:[--pop-y:-3px] data-[side=top]:[--pop-y:3px] data-[side=left]:[--pop-y:0px] data-[side=right]:[--pop-y:0px]",
           className
         )}

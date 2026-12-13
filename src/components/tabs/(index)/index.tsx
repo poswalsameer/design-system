@@ -47,7 +47,7 @@ function TabsTrigger({ className, ...props }: React.ComponentProps<typeof TabsPr
       data-slot="tabs-trigger"
       className={cn(
         "inline-flex cursor-pointer items-center justify-center gap-2 px-3 text-sm font-medium whitespace-nowrap text-muted-foreground",
-        "transition-[color,background-color,scale] duration-150 ease-out active:scale-(--press-scale-icon) active:duration-(--motion-duration-press)",
+        "transition-press active:scale-(--press-scale-icon)",
         "outline-none focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-ring",
         "hover:text-foreground-secondary data-[state=active]:text-foreground",
         "disabled:pointer-events-none disabled:opacity-50",
@@ -68,7 +68,6 @@ function TabsContent({ className, ...props }: React.ComponentProps<typeof TabsPr
       data-slot="tabs-content"
       className={cn(
         "outline-none focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-ring",
-        "data-[state=active]:animate-content-in",
         className
       )}
       {...props}

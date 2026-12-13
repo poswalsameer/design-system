@@ -15,7 +15,7 @@ export const PRINCIPLES: [title: string, body: string][] = [
   ],
   [
     "Tactile, quiet motion",
-    "Controls press in (0.97 / 0.94), content blurs in, and nothing bounces.",
+    "Controls press in (0.97 / 0.94), hovers ease, and nothing bounces. Frequent actions never animate.",
   ],
   [
     "Themeable backgrounds",
