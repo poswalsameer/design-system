@@ -48,10 +48,12 @@ reacts to it.
 
 ```bash
 # tokens (CSS variables + Tailwind theme)
-npx shadcn@latest add https://design.sameerposwal.in/r/tokens.json
+pnpm dlx shadcn@latest add https://design.sameerposwal.in/r/tokens.json
 
 # any component (also pulls in the tokens)
-npx shadcn@latest add https://design.sameerposwal.in/r/button.json
+pnpm dlx shadcn@latest add https://design.sameerposwal.in/r/button.json
+
+# with npm, use npx instead of pnpm dlx
 ```
 
 Then import the theme after Tailwind in `globals.css`:

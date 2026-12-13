@@ -3,12 +3,11 @@ import { DEMOS } from "@/constants/demos"
 import { Mono } from "@/components/common/mono"
 import { Table } from "@/components/common/table"
 import { readDemoSource } from "@/functions/source"
-import { installCommand } from "@/helpers/registry"
+import { InstallCommand } from "@/components/common/install-command"
 import { Section } from "@/components/common/section"
 import { Preview } from "@/components/common/preview"
 import { DocsHeader } from "@/components/common/docs-header"
 import { Toaster } from "@/components/components/toast/(index)"
-import { CodeBlock } from "@/components/components/code-block/(index)"
 import { Pager } from "@/components/components/component-page/pager"
 import { Guidelines } from "@/components/components/component-page/guidelines"
 import { SourceFiles } from "@/components/components/component-page/source-files"
@@ -20,7 +19,7 @@ export function ComponentPage({ doc }: { doc: ComponentDoc }) {
       <DocsHeader eyebrow="Components" title={doc.name} description={doc.description} />
 
       <Section id="install" title="Installation">
-        <CodeBlock code={installCommand(doc.registry)} lang="bash" />
+        <InstallCommand name={doc.registry} />
         <p className="text-xs text-muted-foreground">
           Installs the component, its dependencies and the design tokens.
         </p>
