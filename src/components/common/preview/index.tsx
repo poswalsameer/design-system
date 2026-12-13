@@ -1,8 +1,8 @@
 import * as React from "react"
 
 import { cn } from "@/helpers/cn"
-import { CodeBlock } from "@/components/code-block/(index)"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/tabs/(index)"
+import { CodeBlock } from "@/components/components/code-block/(index)"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/components/tabs/(index)"
 
 /** A live demo with a Code tab. "Copy as .md" gets the demo's source instead of the preview. */
 export function Preview({

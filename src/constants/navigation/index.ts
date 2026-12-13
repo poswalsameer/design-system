@@ -1,5 +1,5 @@
 import type { NavGroup, NavItem } from "@/types/navigation"
-import { COMPONENT_DOCS } from "@/constants/components"
+import { COMPONENT_DOCS } from "@/constants/components/(index)"
 
 export const FOUNDATION_LINKS: NavItem[] = [
   { title: "Colors", href: "/foundations/colors" },

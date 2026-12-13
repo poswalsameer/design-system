@@ -1,4 +1,4 @@
-import { COMPONENT_DOCS } from "@/constants/components"
+import { COMPONENT_DOCS } from "@/constants/components/(index)"
 
 export function getComponentDoc(slug: string) {
   return COMPONENT_DOCS.find((doc) => doc.slug === slug)

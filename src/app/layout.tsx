@@ -1,15 +1,15 @@
 import "@/styles/globals.css"
 import type { Metadata } from "next"
 import { SITE_URL } from "@/constants/site"
-import { Header } from "@/components/header"
-import { Footer } from "@/components/footer"
-import { Sidebar } from "@/components/sidebar"
+import { Header } from "@/components/layout/header"
+import { Footer } from "@/components/layout/footer"
+import { Sidebar } from "@/components/layout/sidebar"
 import { themeScript } from "@/functions/theme"
 import { DEFAULT_THEME } from "@/constants/theme"
 import { Analytics } from "@vercel/analytics/next"
-import { Toaster } from "@/components/toast/(index)"
+import { Toaster } from "@/components/components/toast/(index)"
 import { geistMono, schibstedGrotesk } from "@/fonts"
-import { TooltipProvider } from "@/components/tooltip/(index)"
+import { TooltipProvider } from "@/components/components/tooltip/(index)"
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

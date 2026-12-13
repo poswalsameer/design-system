@@ -46,7 +46,7 @@
       ],
       "files": [
         {
-          "path": "src/components/alert/(index)/index.tsx",
+          "path": "src/components/components/alert/(index)/index.tsx",
           "type": "registry:ui",
           "target": "components/alert/(index)/index.tsx"
         }
@@ -63,7 +63,7 @@
       ],
       "files": [
         {
-          "path": "src/components/avatar/(index)/index.tsx",
+          "path": "src/components/components/avatar/(index)/index.tsx",
           "type": "registry:ui",
           "target": "components/avatar/(index)/index.tsx"
         }
@@ -80,7 +80,7 @@
       ],
       "files": [
         {
-          "path": "src/components/badge/(index)/index.tsx",
+          "path": "src/components/components/badge/(index)/index.tsx",
           "type": "registry:ui",
           "target": "components/badge/(index)/index.tsx"
         }
@@ -97,7 +97,7 @@
       ],
       "files": [
         {
-          "path": "src/components/button/(index)/index.tsx",
+          "path": "src/components/components/button/(index)/index.tsx",
           "type": "registry:ui",
           "target": "components/button/(index)/index.tsx"
         }
@@ -114,7 +114,7 @@
       ],
       "files": [
         {
-          "path": "src/components/card/(index)/index.tsx",
+          "path": "src/components/components/card/(index)/index.tsx",
           "type": "registry:ui",
           "target": "components/card/(index)/index.tsx"
         }
@@ -131,7 +131,7 @@
       ],
       "files": [
         {
-          "path": "src/components/checkbox/(index)/index.tsx",
+          "path": "src/components/components/checkbox/(index)/index.tsx",
           "type": "registry:ui",
           "target": "components/checkbox/(index)/index.tsx"
         }
@@ -148,12 +148,12 @@
       ],
       "files": [
         {
-          "path": "src/components/code-block/(index)/index.tsx",
+          "path": "src/components/components/code-block/(index)/index.tsx",
           "type": "registry:ui",
           "target": "components/code-block/(index)/index.tsx"
         },
         {
-          "path": "src/components/code-block/copy-button/index.tsx",
+          "path": "src/components/components/code-block/copy-button/index.tsx",
           "type": "registry:ui",
           "target": "components/code-block/copy-button/index.tsx"
         }
@@ -170,7 +170,7 @@
       ],
       "files": [
         {
-          "path": "src/components/dialog/(index)/index.tsx",
+          "path": "src/components/components/dialog/(index)/index.tsx",
           "type": "registry:ui",
           "target": "components/dialog/(index)/index.tsx"
         }
@@ -187,7 +187,7 @@
       ],
       "files": [
         {
-          "path": "src/components/input/(index)/index.tsx",
+          "path": "src/components/components/input/(index)/index.tsx",
           "type": "registry:ui",
           "target": "components/input/(index)/index.tsx"
         }
@@ -204,7 +204,7 @@
       ],
       "files": [
         {
-          "path": "src/components/label/(index)/index.tsx",
+          "path": "src/components/components/label/(index)/index.tsx",
           "type": "registry:ui",
           "target": "components/label/(index)/index.tsx"
         }
@@ -221,7 +221,7 @@
       ],
       "files": [
         {
-          "path": "src/components/scroll-area/(index)/index.tsx",
+          "path": "src/components/components/scroll-area/(index)/index.tsx",
           "type": "registry:ui",
           "target": "components/scroll-area/(index)/index.tsx"
         }
@@ -238,7 +238,7 @@
       ],
       "files": [
         {
-          "path": "src/components/select/(index)/index.tsx",
+          "path": "src/components/components/select/(index)/index.tsx",
           "type": "registry:ui",
           "target": "components/select/(index)/index.tsx"
         }
@@ -255,7 +255,7 @@
       ],
       "files": [
         {
-          "path": "src/components/skeleton/(index)/index.tsx",
+          "path": "src/components/components/skeleton/(index)/index.tsx",
           "type": "registry:ui",
           "target": "components/skeleton/(index)/index.tsx"
         }
@@ -272,7 +272,7 @@
       ],
       "files": [
         {
-          "path": "src/components/switch/(index)/index.tsx",
+          "path": "src/components/components/switch/(index)/index.tsx",
           "type": "registry:ui",
           "target": "components/switch/(index)/index.tsx"
         }
@@ -289,7 +289,7 @@
       ],
       "files": [
         {
-          "path": "src/components/tabs/(index)/index.tsx",
+          "path": "src/components/components/tabs/(index)/index.tsx",
           "type": "registry:ui",
           "target": "components/tabs/(index)/index.tsx"
         }
@@ -306,7 +306,7 @@
       ],
       "files": [
         {
-          "path": "src/components/toast/(index)/index.tsx",
+          "path": "src/components/components/toast/(index)/index.tsx",
           "type": "registry:ui",
           "target": "components/toast/(index)/index.tsx"
         }
@@ -323,7 +323,7 @@
       ],
       "files": [
         {
-          "path": "src/components/tooltip/(index)/index.tsx",
+          "path": "src/components/components/tooltip/(index)/index.tsx",
           "type": "registry:ui",
           "target": "components/tooltip/(index)/index.tsx"
         }

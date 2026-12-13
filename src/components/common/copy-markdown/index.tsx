@@ -2,7 +2,7 @@
 
 import { CheckIcon, CopyIcon } from "lucide-react"
 
-import { Button } from "@/components/button/(index)"
+import { Button } from "@/components/components/button/(index)"
 import { copyPageAsMarkdown } from "@/functions/copy-markdown"
 
 /**

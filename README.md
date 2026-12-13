@@ -4,26 +4,39 @@ Tokens, foundations and components for every Sameer Poswal project, including
 [sameerposwal.in](https://sameerposwal.in). Hosted at **design.sameerposwal.in**.
 
 - **Tokens:** `src/styles/sp-tokens.css` (plain CSS variables) and `src/styles/sp-theme.css` (Tailwind v4 mapping, keyframes, base styles)
-- **Components:** `src/components/<name>/(index)/index.tsx`, React 19, Radix primitives and cva, distributed as a shadcn registry
-- **Docs site:** Next.js 16 app in `src/app`. Each component's demos live in `src/components/<name>/demos/`, and each demo is also the code shown on the page.
+- **Components:** `src/components/components/<name>/(index)/index.tsx` (installed into projects as `components/<name>/(index)/index.tsx`), React 19, Radix primitives and cva, distributed as a shadcn registry
+- **Docs site:** Next.js 16 app in `src/app`. Each component's demos live in `src/components/components/<name>/demos/`, and each demo is also the code shown on the page.
 
 ## Project structure
 
 ```
 src/
-├── app/            routes only: page.tsx and layout.tsx
-├── components/
-│   ├── <name>/
-│   │   ├── (index)/index.tsx   the component (installable, self-contained)
-│   │   └── demos/<demo>/index.tsx
-│   ├── common/     docs components used in more than one place
-│   └── <part>/     single-use page parts (header, sidebar, pager, ...)
-├── constants/      data: per-component docs, navigation, theme, token tables
-├── types/          shared types
-├── helpers/        pure helpers (cn, dom-to-markdown, registry URLs)
-├── functions/      functions used by components (clipboard, theme, source reading)
-├── fonts/          next/font setup
-└── styles/         globals.css, sp-tokens.css, sp-theme.css
+├── app/                      routes only: page.tsx and layout.tsx (metadata + render the page entry)
+├── components/               mirrors the sidebar
+│   ├── layout/               header, sidebar, mobile-nav, footer (rendered by app/layout.tsx)
+│   ├── common/               docs components used on more than one page
+│   ├── getting-started/
+│   │   └── overview/
+│   │       ├── (index)/index.tsx      page entry
+│   │       └── <part>/index.tsx       parts used only on this page
+│   ├── foundations/
+│   │   └── <page>/                    colors, typography, spacing, borders, motion
+│   │       ├── (index)/index.tsx      page entry
+│   │       └── <part>/index.tsx
+│   └── components/
+│       ├── component-page/            the template all component pages share
+│       │   ├── (index)/index.tsx
+│       │   └── guidelines/ source-files/ pager/
+│       └── <name>/
+│           ├── (index)/index.tsx      the component (installable, self-contained)
+│           └── demos/<demo>/index.tsx
+├── constants/                mirrors components/: getting-started/, foundations/, components/,
+│                             plus site-wide site, navigation, theme, demos
+├── types/                    foundations/ plus site-wide docs, navigation, theme, table
+├── helpers/                  pure helpers (cn, dom-to-markdown, registry URLs, component-docs)
+├── functions/                functions used by components (clipboard, theme, source reading)
+├── fonts/                    next/font setup
+└── styles/                   globals.css, sp-tokens.css, sp-theme.css
 ```
 
 Every folder holds a single `index.ts` or `index.tsx`. Components don't use hooks; the one exception is `usePathname` in
@@ -71,10 +84,10 @@ Run `pnpm format` to format and `pnpm lint:fix` for auto-fixable lint issues.
 
 To add a component:
 
-1. Write `src/components/<name>/(index)/index.tsx`. Keep it self-contained (variants and prop types inside), import only `@/helpers/cn`, and use semantic tokens, never raw `zinc-*`.
-2. Add an item to `registry.json` with `target` set to the same path without `src/`.
-3. Add demos in `src/components/<name>/demos/<demo>/index.tsx` and register them in `src/constants/demos/index.ts`.
-4. Add the docs entry in `src/constants/<name>/index.ts` and list it in `src/constants/components/index.ts`.
+1. Write `src/components/components/<name>/(index)/index.tsx`. Keep it self-contained (variants and prop types inside), import only `@/helpers/cn` (use relative imports for its own sibling files), and use semantic tokens, never raw `zinc-*`.
+2. Add an item to `registry.json`: `path` is the file in `src/components/components/<name>/…`, `target` is `components/<name>/…` (the short path projects get).
+3. Add demos in `src/components/components/<name>/demos/<demo>/index.tsx` and register them in `src/constants/demos/index.ts`.
+4. Add the docs entry in `src/constants/components/<name>/index.ts` and list it in `src/constants/components/(index)/index.ts`.
 
 ## Deploying to design.sameerposwal.in
 
