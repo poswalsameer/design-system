@@ -90,11 +90,3 @@ To add a component:
 2. Add an item to `registry.json`: `path` is the file in `src/components/components/<name>/…`, `target` is `components/<name>/…` (the short path projects get).
 3. Add demos in `src/components/components/<name>/demos/<demo>/index.tsx` and register them in `src/constants/demos/index.ts`.
 4. Add the docs entry in `src/constants/components/<name>/index.ts` and list it in `src/constants/components/(index)/index.ts`.
-
-## Deploying to design.sameerposwal.in
-
-1. Push this repo to GitHub and import it in Vercel. The framework is detected as Next.js and the build command is `pnpm build`.
-2. In Vercel, go to Project → Settings → Domains and add `design.sameerposwal.in`.
-3. At your DNS provider, add `CNAME design → cname.vercel-dns.com`.
-
-The registry JSON files are generated at build time, so no extra step is needed.
