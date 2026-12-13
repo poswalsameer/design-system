@@ -1,0 +1,374 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "sameerposwal",
+  "homepage": "https://design.sameerposwal.in",
+  "items": [
+    {
+      "name": "tokens",
+      "type": "registry:style",
+      "title": "Design tokens",
+      "description": "CSS variables (sp-tokens.css) plus the Tailwind v4 mapping, keyframes and base styles (sp-theme.css).",
+      "files": [
+        {
+          "path": "src/styles/sp-tokens.css",
+          "type": "registry:file",
+          "target": "styles/sp-tokens.css"
+        },
+        {
+          "path": "src/styles/sp-theme.css",
+          "type": "registry:file",
+          "target": "styles/sp-theme.css"
+        }
+      ]
+    },
+    {
+      "name": "cn",
+      "type": "registry:lib",
+      "title": "cn helper",
+      "description": "Merges class names with clsx and tailwind-merge. Used by every component.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "src/helpers/cn/index.ts",
+          "type": "registry:lib",
+          "target": "helpers/cn/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://design.sameerposwal.in/r/cn.json",
+        "https://design.sameerposwal.in/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/alert/(index)/index.tsx",
+          "type": "registry:ui",
+          "target": "components/alert/(index)/index.tsx"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "dependencies": [
+        "radix-ui",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://design.sameerposwal.in/r/cn.json",
+        "https://design.sameerposwal.in/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/avatar/(index)/index.tsx",
+          "type": "registry:ui",
+          "target": "components/avatar/(index)/index.tsx"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "dependencies": [
+        "radix-ui",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://design.sameerposwal.in/r/cn.json",
+        "https://design.sameerposwal.in/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/badge/(index)/index.tsx",
+          "type": "registry:ui",
+          "target": "components/badge/(index)/index.tsx"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "dependencies": [
+        "radix-ui",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://design.sameerposwal.in/r/cn.json",
+        "https://design.sameerposwal.in/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/button/(index)/index.tsx",
+          "type": "registry:ui",
+          "target": "components/button/(index)/index.tsx"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://design.sameerposwal.in/r/cn.json",
+        "https://design.sameerposwal.in/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/card/(index)/index.tsx",
+          "type": "registry:ui",
+          "target": "components/card/(index)/index.tsx"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "dependencies": [
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://design.sameerposwal.in/r/cn.json",
+        "https://design.sameerposwal.in/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/checkbox/(index)/index.tsx",
+          "type": "registry:ui",
+          "target": "components/checkbox/(index)/index.tsx"
+        }
+      ]
+    },
+    {
+      "name": "code-block",
+      "type": "registry:ui",
+      "title": "Code block",
+      "dependencies": [
+        "shiki",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://design.sameerposwal.in/r/cn.json",
+        "https://design.sameerposwal.in/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/code-block/(index)/index.tsx",
+          "type": "registry:ui",
+          "target": "components/code-block/(index)/index.tsx"
+        },
+        {
+          "path": "src/components/code-block/copy-button/index.tsx",
+          "type": "registry:ui",
+          "target": "components/code-block/copy-button/index.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "dependencies": [
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://design.sameerposwal.in/r/cn.json",
+        "https://design.sameerposwal.in/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/dialog/(index)/index.tsx",
+          "type": "registry:ui",
+          "target": "components/dialog/(index)/index.tsx"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.sameerposwal.in/r/cn.json",
+        "https://design.sameerposwal.in/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/input/(index)/index.tsx",
+          "type": "registry:ui",
+          "target": "components/input/(index)/index.tsx"
+        }
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "https://design.sameerposwal.in/r/cn.json",
+        "https://design.sameerposwal.in/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/label/(index)/index.tsx",
+          "type": "registry:ui",
+          "target": "components/label/(index)/index.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "Scroll area",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "https://design.sameerposwal.in/r/cn.json",
+        "https://design.sameerposwal.in/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/scroll-area/(index)/index.tsx",
+          "type": "registry:ui",
+          "target": "components/scroll-area/(index)/index.tsx"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "dependencies": [
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://design.sameerposwal.in/r/cn.json",
+        "https://design.sameerposwal.in/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/select/(index)/index.tsx",
+          "type": "registry:ui",
+          "target": "components/select/(index)/index.tsx"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://design.sameerposwal.in/r/cn.json",
+        "https://design.sameerposwal.in/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/skeleton/(index)/index.tsx",
+          "type": "registry:ui",
+          "target": "components/skeleton/(index)/index.tsx"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "https://design.sameerposwal.in/r/cn.json",
+        "https://design.sameerposwal.in/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/switch/(index)/index.tsx",
+          "type": "registry:ui",
+          "target": "components/switch/(index)/index.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "https://design.sameerposwal.in/r/cn.json",
+        "https://design.sameerposwal.in/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/tabs/(index)/index.tsx",
+          "type": "registry:ui",
+          "target": "components/tabs/(index)/index.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "dependencies": [
+        "sonner",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://design.sameerposwal.in/r/cn.json",
+        "https://design.sameerposwal.in/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/toast/(index)/index.tsx",
+          "type": "registry:ui",
+          "target": "components/toast/(index)/index.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "https://design.sameerposwal.in/r/cn.json",
+        "https://design.sameerposwal.in/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/tooltip/(index)/index.tsx",
+          "type": "registry:ui",
+          "target": "components/tooltip/(index)/index.tsx"
+        }
+      ]
+    }
+  ]
+}

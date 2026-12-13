@@ -1,0 +1,52 @@
+import "@/styles/globals.css";
+import type { Metadata } from "next";
+import { Header } from "@/components/header";
+import { Footer } from "@/components/footer";
+import { Sidebar } from "@/components/sidebar";
+import { themeScript } from "@/functions/theme";
+import { DEFAULT_THEME } from "@/constants/theme";
+import { SITE_URL } from "@/constants/site";
+import { Toaster } from "@/components/toast/(index)";
+import { geistMono, schibstedGrotesk } from "@/fonts";
+import { TooltipProvider } from "@/components/tooltip/(index)";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Design System · Sameer Poswal",
+    template: "%s · Sameer Poswal Design",
+  },
+  description:
+    "Tokens, foundations and components shared across every Sameer Poswal project.",
+  icons: { icon: "/favicon.ico" },
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html
+      lang="en"
+      suppressHydrationWarning
+      data-theme={DEFAULT_THEME}
+      className={`${schibstedGrotesk.variable} ${geistMono.variable}`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body className="min-h-dvh has-[#mobile-nav:popover-open]:overflow-hidden">
+        <TooltipProvider>
+          <div className="mx-auto min-h-dvh max-w-6xl border-x border-transparent sm:border-border">
+            <Header />
+            <div className="flex">
+              <Sidebar />
+              <main className="min-w-0 flex-1 selection:bg-selection selection:text-selection-foreground">
+                <div data-md-root>{children}</div>
+                <Footer />
+              </main>
+            </div>
+          </div>
+          <Toaster />
+        </TooltipProvider>
+      </body>
+    </html>
+  );
+}

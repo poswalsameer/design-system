@@ -1,0 +1,214 @@
+/*
+ * Sameer Poswal Design System — tokens v0.1.0
+ * https://design.sameerposwal.in
+ *
+ * Plain CSS custom properties. No framework required.
+ * Dark is the default. Switch with <html data-theme="...">:
+ *   zinc (default) · olive · black · warm · white (light)
+ *
+ * The source of truth for every Sameer Poswal project: zinc neutrals,
+ * white type, 1px ruled borders, translucent zinc surfaces, zero radius.
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* ---------- Background ---------- */
+  --background: #18181b; /* zinc-900, the "Default" background */
+
+  /* ---------- Text ---------- */
+  --foreground: #ffffff; /* headings, names, primary text, icons */
+  --foreground-secondary: #d4d4d8; /* body copy, list items (zinc-300) */
+  --muted-foreground: #a1a1aa; /* meta, dates, inactive tabs (zinc-400) */
+  --subtle-foreground: #71717a; /* list markers, placeholders, hints (zinc-500) */
+
+  /* ---------- Surfaces ---------- */
+  --surface: rgb(
+    161 161 170 / 0.15
+  ); /* zinc-400/15: badges, secondary buttons, hover fills */
+  --surface-subtle: rgb(
+    161 161 170 / 0.06
+  ); /* quiet hover on rows, cells, list items */
+  --surface-hover: rgb(161 161 170 / 0.22);
+  --surface-active: rgb(161 161 170 / 0.3);
+  --popover: #18181b; /* tooltips, menus, dialogs, toasts */
+  --popover-foreground: #f4f4f5; /* zinc-100 */
+  --overlay: rgb(0 0 0 / 0.6);
+  --skeleton: #27272a; /* zinc-800 */
+  --code-surface: rgb(0 0 0 / 0.2);
+
+  /* ---------- Borders ---------- */
+  --border: #3f3f46; /* zinc-700, the ruled lines */
+  --border-subtle: #27272a; /* zinc-800, image frames, inner dividers */
+  --border-strong: #52525b; /* zinc-600, hovered controls */
+  --input: #3f3f46;
+  --ring: #71717a; /* focus ring (zinc-500) */
+  --scrollbar-thumb: #3f3f46;
+  --scrollbar-thumb-hover: #52525b;
+
+  /* ---------- Primary (inverted) ---------- */
+  --primary: #fafafa;
+  --primary-foreground: #18181b;
+  --primary-hover: #e4e4e7;
+
+  /* ---------- Selection ---------- */
+  --selection: #d4d4d8;
+  --selection-foreground: #18181b;
+
+  /* ---------- Status ---------- */
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --danger: #f87171;
+  --info: #60a5fa;
+  --danger-solid: #dc2626;
+  --danger-solid-foreground: #ffffff;
+
+  --success-surface: color-mix(in oklab, var(--success) 10%, transparent);
+  --warning-surface: color-mix(in oklab, var(--warning) 10%, transparent);
+  --danger-surface: color-mix(in oklab, var(--danger) 10%, transparent);
+  --info-surface: color-mix(in oklab, var(--info) 10%, transparent);
+  --success-border: color-mix(in oklab, var(--success) 30%, transparent);
+  --warning-border: color-mix(in oklab, var(--warning) 30%, transparent);
+  --danger-border: color-mix(in oklab, var(--danger) 30%, transparent);
+  --info-border: color-mix(in oklab, var(--info) 30%, transparent);
+
+  /* ---------- shadcn/ui aliases (stock shadcn components inherit the brand) ---------- */
+  --card: var(--background);
+  --card-foreground: var(--foreground);
+  --secondary: var(--surface);
+  --secondary-foreground: var(--foreground);
+  --muted: var(--surface);
+  --accent: var(--surface);
+  --accent-foreground: var(--foreground);
+  --destructive: var(--danger-solid);
+  --destructive-foreground: var(--danger-solid-foreground);
+
+  /* ---------- Typography ---------- */
+  --font-family-sans:
+    var(--font-brand-sans, "Schibsted Grotesk"), ui-sans-serif, system-ui,
+    sans-serif;
+  --font-family-mono:
+    var(--font-brand-mono, "Geist Mono"), ui-monospace, SFMono-Regular, Menlo,
+    monospace;
+
+  /* ---------- Shape ---------- */
+  --radius: 0px; /* fixed. Corners are always square; this is not a customization point */
+
+  /* ---------- Elevation ---------- */
+  --elevation-popover: 0 12px 32px -12px rgb(0 0 0 / 0.6);
+
+  /* ---------- Motion ---------- */
+  /* Easing: enter/exit -> ease-out, on-screen movement -> ease-in-out, color -> ease. Never ease-in. */
+  --motion-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --motion-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --motion-ease-drawer: cubic-bezier(
+    0.32,
+    0.72,
+    0,
+    1
+  ); /* sheets, drawers (iOS-like) */
+  /* Durations: UI stays under 300ms. Exits are faster than entrances. */
+  --motion-duration-press: 100ms; /* press-in: feedback on pointer-down */
+  --motion-duration-exit: 120ms; /* anything leaving */
+  --motion-duration-tooltip: 125ms; /* tooltips */
+  --motion-duration-fast: 150ms; /* hover, color, press release */
+  --motion-duration-popover: 180ms; /* selects, menus, popovers */
+  --motion-duration-modal: 240ms; /* dialogs and their overlay */
+  --motion-duration-content: 240ms; /* tab content, swapped regions */
+  --motion-duration-theme: 240ms; /* background theme cross-fade */
+  --motion-duration-enter: 400ms; /* page-load blur-fade (rare, may be slower) */
+  --motion-stagger: 40ms; /* between staggered items (30-80ms band) */
+  --motion-amount: 1; /* multiplies movement in keyframes; 0 under reduced motion */
+  --press-scale: 0.97; /* buttons, cards, wide targets */
+  --press-scale-icon: 0.94; /* icon buttons, checkboxes, tabs, swatches */
+
+  /* ---------- Layout ---------- */
+  --container-page: 42rem; /* 672px, the ruled column */
+  --gutter: 1.5rem; /* 24px page padding */
+
+  /* ---------- Layers ---------- */
+  --z-sticky: 10;
+  --z-dropdown: 50;
+  --z-overlay: 100;
+  --z-modal: 110;
+  --z-toast: 120;
+  --z-tooltip: 130;
+
+  /* ---------- Code (Shiki CSS-variables theme) ---------- */
+  --code-foreground: #d4d4d8;
+  --code-background: transparent;
+  --code-token-keyword: #ffffff;
+  --code-token-function: #e4e4e7;
+  --code-token-constant: #d4d4d8;
+  --code-token-parameter: #d4d4d8;
+  --code-token-string: #a1a1aa;
+  --code-token-string-expression: #a1a1aa;
+  --code-token-comment: #71717a;
+  --code-token-punctuation: #71717a;
+  --code-token-link: #d4d4d8;
+}
+
+/* ---------- Background themes ---------- */
+
+[data-theme="olive"] {
+  --background: #1d1d16;
+}
+
+[data-theme="black"] {
+  --background: #000000;
+}
+
+[data-theme="warm"] {
+  --background: #131010;
+}
+
+[data-theme="white"] {
+  color-scheme: light;
+
+  --background: #ffffff;
+
+  --foreground: #000000;
+  --foreground-secondary: #3f3f46;
+  --muted-foreground: #52525b;
+  --subtle-foreground: #71717a;
+
+  --surface: rgb(0 0 0 / 0.06);
+  --surface-subtle: rgb(0 0 0 / 0.03);
+  --surface-hover: rgb(0 0 0 / 0.1);
+  --surface-active: rgb(0 0 0 / 0.14);
+  --popover: #ffffff;
+  --popover-foreground: #000000;
+  --overlay: rgb(9 9 11 / 0.35);
+  --skeleton: #f4f4f5;
+  --code-surface: #fafafa;
+
+  --border: #e4e4e7;
+  --border-subtle: #f4f4f5;
+  --border-strong: #d4d4d8;
+  --input: #d4d4d8;
+  --ring: #71717a;
+  --scrollbar-thumb: #d4d4d8;
+  --scrollbar-thumb-hover: #a1a1aa;
+
+  --primary: #18181b;
+  --primary-foreground: #ffffff;
+  --primary-hover: #3f3f46;
+
+  --success: #16a34a;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --info: #2563eb;
+
+  --elevation-popover: 0 12px 32px -12px rgb(0 0 0 / 0.18);
+
+  --code-foreground: #3f3f46;
+  --code-token-keyword: #000000;
+  --code-token-function: #27272a;
+  --code-token-constant: #3f3f46;
+  --code-token-parameter: #3f3f46;
+  --code-token-string: #71717a;
+  --code-token-string-expression: #71717a;
+  --code-token-comment: #a1a1aa;
+  --code-token-punctuation: #a1a1aa;
+  --code-token-link: #3f3f46;
+}
