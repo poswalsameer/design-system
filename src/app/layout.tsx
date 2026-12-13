@@ -27,6 +27,29 @@ export const metadata: Metadata = {
     ],
     apple: { url: "/apple-icon.png", sizes: "180x180" },
   },
+  // One social preview for the whole site (public/og.png, 1200×630).
+  openGraph: {
+    type: "website",
+    url: SITE_URL,
+    siteName: "Sameer Poswal Design System",
+    title: "Design System · Sameer Poswal",
+    description: "The shared visual language for everything I build.",
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: "Sameer Poswal Design System: the shared visual language for everything I build.",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    creator: "@samposwal",
+    title: "Design System · Sameer Poswal",
+    description: "The shared visual language for everything I build.",
+    images: ["/og.png"],
+  },
 }
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
