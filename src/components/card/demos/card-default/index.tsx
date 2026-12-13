@@ -17,16 +17,19 @@ export default function CardDefault() {
         <CardTitle>Order webhook pipeline</CardTitle>
         <CardDescription>GCP Pub/Sub · 1.5M orders/day</CardDescription>
         <CardAction>
-          <Badge variant="success" size="sm">Live</Badge>
+          <Badge variant="success" size="sm">
+            Live
+          </Badge>
         </CardAction>
       </CardHeader>
       <CardContent>
-        Asynchronous ingestion for Shopify orders, built to scale without dropping
-        events.
+        Asynchronous ingestion for Shopify orders, built to scale without dropping events.
       </CardContent>
       <CardFooter>
         <Button size="sm">Open</Button>
-        <Button size="sm" variant="ghost">Logs</Button>
+        <Button size="sm" variant="ghost">
+          Logs
+        </Button>
       </CardFooter>
     </Card>
   )

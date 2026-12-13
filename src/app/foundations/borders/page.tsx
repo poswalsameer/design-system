@@ -22,7 +22,11 @@ export default function BordersPage() {
         description="Hairlines and square corners. Every border is 1px and every corner is square, on badges, buttons, tooltips, popovers and swatches alike."
       />
 
-      <Section id="borders" title="Borders" description="Use one width only: 1px. Pick the strength by role.">
+      <Section
+        id="borders"
+        title="Borders"
+        description="Use one width only: 1px. Pick the strength by role."
+      >
         <BorderStrengths />
       </Section>
 
@@ -34,12 +38,16 @@ export default function BordersPage() {
         <RadiusSamples />
         <Table
           head={["Token", "Value", "Applies to"]}
-          rows={RADIUS_ROWS.map((row) => [<Mono key="token">{row.token}</Mono>, row.value, row.appliesTo])}
+          rows={RADIUS_ROWS.map((row) => ({
+            key: row.token,
+            cells: [<Mono key="token">{row.token}</Mono>, row.value, row.appliesTo],
+          }))}
         />
         <Prose>
           <ul>
             <li>
-              Don&apos;t add <Mono>rounded-*</Mono> classes. They resolve to 0 anyway, so they only add noise.
+              Don&apos;t add <Mono>rounded-*</Mono> classes. They resolve to 0 anyway, so they only
+              add noise.
             </li>
             <li>
               No pills, circles or rounded avatars. <Mono>rounded-full</Mono> is off-system.
@@ -60,7 +68,8 @@ export default function BordersPage() {
         <Prose>
           <ul>
             <li>
-              <Mono>shadow-popover</Mono> is for tooltips, menus, dialogs and toasts only. Cards never get a shadow.
+              <Mono>shadow-popover</Mono> is for tooltips, menus, dialogs and toasts only. Cards
+              never get a shadow.
             </li>
             <li>On the white theme the shadow is much lighter (18% instead of 60%).</li>
           </ul>
@@ -76,10 +85,15 @@ export default function BordersPage() {
         <Prose>
           <ul>
             <li>
-              Controls: <Mono>focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-ring</Mono>.
+              Controls:{" "}
+              <Mono>
+                focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-ring
+              </Mono>
+              .
             </li>
             <li>
-              Inputs and select triggers switch their border to <Mono>border-ring</Mono> instead of drawing an outline.
+              Inputs and select triggers switch their border to <Mono>border-ring</Mono> instead of
+              drawing an outline.
             </li>
           </ul>
         </Prose>

@@ -6,10 +6,7 @@ import { CheckIcon, MinusIcon } from "lucide-react"
 
 import { cn } from "@/helpers/cn"
 
-function Checkbox({
-  className,
-  ...props
-}: React.ComponentProps<typeof CheckboxPrimitive.Root>) {
+function Checkbox({ className, ...props }: React.ComponentProps<typeof CheckboxPrimitive.Root>) {
   return (
     <CheckboxPrimitive.Root
       data-slot="checkbox"
@@ -30,10 +27,7 @@ function Checkbox({
         data-slot="checkbox-indicator"
         className="flex items-center justify-center text-current"
       >
-        <CheckIcon
-          strokeWidth={3}
-          className="size-3 group-data-[state=indeterminate]:hidden"
-        />
+        <CheckIcon strokeWidth={3} className="size-3 group-data-[state=indeterminate]:hidden" />
         <MinusIcon
           strokeWidth={3}
           className="hidden size-3 group-data-[state=indeterminate]:block"

@@ -46,7 +46,9 @@ export default function TypographyPage() {
           </p>
           <p>
             Inline code uses the surface:{" "}
-            <code className="bg-surface px-1.5 py-0.5 font-mono text-[0.85em] text-foreground">npx shadcn add</code>
+            <code className="bg-surface px-1.5 py-0.5 font-mono text-[0.85em] text-foreground">
+              npx shadcn add
+            </code>
           </p>
           <p className="text-xs text-muted-foreground">
             React.js | Next.js | Tailwind (tech stacks are pipe-separated captions)
@@ -59,8 +61,8 @@ export default function TypographyPage() {
               <Mono>text-muted-foreground</Mono>.
             </li>
             <li>
-              Lists: <Mono>list-disc list-outside ml-4</Mono>, items <Mono>pl-1 leading-relaxed</Mono>, markers{" "}
-              <Mono>marker:text-subtle-foreground</Mono>.
+              Lists: <Mono>list-disc list-outside ml-4</Mono>, items{" "}
+              <Mono>pl-1 leading-relaxed</Mono>, markers <Mono>marker:text-subtle-foreground</Mono>.
             </li>
             <li>Use sentence case everywhere: buttons, titles and labels.</li>
           </ul>

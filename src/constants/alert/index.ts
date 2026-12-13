@@ -12,5 +12,7 @@ export const ALERT_DOC: ComponentDoc = {
     "Status color goes on the border, tint and title. The description stays neutral so it reads easily.",
     "Lead with an icon and keep titles under one line.",
   ],
-  props: [{ prop: "variant", values: "default · info · success · warning · danger", default: "default" }],
+  props: [
+    { prop: "variant", values: "default · info · success · warning · danger", default: "default" },
+  ],
 }

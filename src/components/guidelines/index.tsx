@@ -1,11 +1,19 @@
+import type * as React from "react"
+
 import { Mono } from "@/components/common/mono"
 import { Prose } from "@/components/common/prose"
 
 /** Renders `backticks` in a guideline as code. */
 function GuidelineText({ text }: { text: string }) {
-  return text
-    .split(/(`[^`]+`)/g)
-    .map((part, i) => (part.startsWith("`") ? <Mono key={i}>{part.slice(1, -1)}</Mono> : part))
+  const nodes: React.ReactNode[] = []
+  let cursor = 0
+  for (const match of text.matchAll(/`([^`]+)`/g)) {
+    nodes.push(text.slice(cursor, match.index))
+    nodes.push(<Mono key={match.index}>{match[1]}</Mono>)
+    cursor = match.index + match[0].length
+  }
+  nodes.push(text.slice(cursor))
+  return nodes
 }
 
 export function Guidelines({ items }: { items: string[] }) {

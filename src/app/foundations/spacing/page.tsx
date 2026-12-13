@@ -20,7 +20,11 @@ export default function SpacingPage() {
         description="A 4px grid using Tailwind's default spacing scale. The layout is a narrow ruled column: content sits between hairlines instead of inside boxes."
       />
 
-      <Section id="scale" title="Scale" description="Use the Tailwind steps below. Avoid arbitrary values.">
+      <Section
+        id="scale"
+        title="Scale"
+        description="Use the Tailwind steps below. Avoid arbitrary values."
+      >
         <SpacingScale />
       </Section>
 
@@ -31,13 +35,16 @@ export default function SpacingPage() {
       >
         <Table
           head={["Role", "Value", "Notes"]}
-          rows={LAYOUT_RHYTHM.map((row) => [
-            row.role,
-            <Mono key="value">{row.value}</Mono>,
-            <span key="notes" className="text-muted-foreground">
-              {row.notes}
-            </span>,
-          ])}
+          rows={LAYOUT_RHYTHM.map((row) => ({
+            key: row.role,
+            cells: [
+              row.role,
+              <Mono key="value">{row.value}</Mono>,
+              <span key="notes" className="text-muted-foreground">
+                {row.notes}
+              </span>,
+            ],
+          }))}
         />
       </Section>
 
@@ -50,14 +57,17 @@ export default function SpacingPage() {
         <Prose>
           <ul>
             <li>
-              Container: <Mono>mx-auto max-w-2xl border-x border-border</Mono> (on mobile, hide the side rules with{" "}
-              <Mono>border-transparent sm:border-border</Mono>).
+              Container: <Mono>mx-auto max-w-2xl border-x border-border</Mono> (on mobile, hide the
+              side rules with <Mono>border-transparent sm:border-border</Mono>).
             </li>
             <li>
-              Sections: <Mono>border-b border-border px-6 py-6</Mono>. Never nest bordered boxes inside sections when a
-              rule will do.
+              Sections: <Mono>border-b border-border px-6 py-6</Mono>. Never nest bordered boxes
+              inside sections when a rule will do.
             </li>
-            <li>Wider apps (dashboards, docs) keep the same idea: one outer ruled frame, with panels split by 1px rules.</li>
+            <li>
+              Wider apps (dashboards, docs) keep the same idea: one outer ruled frame, with panels
+              split by 1px rules.
+            </li>
           </ul>
         </Prose>
       </Section>
@@ -65,7 +75,10 @@ export default function SpacingPage() {
       <Section id="sizing" title="Control sizing">
         <Table
           head={["Size", "Height", "Used by"]}
-          rows={CONTROL_SIZES.map((row) => [row.size, <Mono key="height">{row.height}</Mono>, row.usedBy])}
+          rows={CONTROL_SIZES.map((row) => ({
+            key: row.size,
+            cells: [row.size, <Mono key="height">{row.height}</Mono>, row.usedBy],
+          }))}
         />
       </Section>
     </>

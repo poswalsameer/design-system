@@ -10,5 +10,9 @@ export const RADIUS_SAMPLES = ["Button", "Input", "Card", "Avatar"]
 
 export const RADIUS_ROWS: RadiusRow[] = [
   { token: "--radius", value: "0px", appliesTo: "Everything" },
-  { token: "rounded-xs … rounded-4xl", value: "0px", appliesTo: "All mapped to 0, so stock shadcn components stay square too" },
+  {
+    token: "rounded-xs … rounded-4xl",
+    value: "0px",
+    appliesTo: "All mapped to 0, so stock shadcn components stay square too",
+  },
 ]

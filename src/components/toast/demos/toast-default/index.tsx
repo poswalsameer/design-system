@@ -6,13 +6,19 @@ import { toast } from "@/components/toast/(index)"
 export default function ToastDefault() {
   return (
     <>
-      <Button variant="outline" onClick={() => toast("Event created", { description: "Friday, 6:00 PM" })}>
+      <Button
+        variant="outline"
+        onClick={() => toast("Event created", { description: "Friday, 6:00 PM" })}
+      >
         Default
       </Button>
       <Button variant="outline" onClick={() => toast.success("Changes saved")}>
         Success
       </Button>
-      <Button variant="outline" onClick={() => toast.error("Payment failed", { description: "Card was declined." })}>
+      <Button
+        variant="outline"
+        onClick={() => toast.error("Payment failed", { description: "Card was declined." })}
+      >
         Error
       </Button>
       <Button variant="outline" onClick={() => toast.warning("Storage almost full")}>

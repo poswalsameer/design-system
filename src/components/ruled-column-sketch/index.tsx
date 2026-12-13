@@ -4,7 +4,9 @@ export function RuledColumnSketch() {
     <div data-md-ignore className="overflow-hidden border border-border-subtle p-4 sm:p-8">
       <div className="mx-auto max-w-sm border-x border-border">
         <div className="border-b border-border px-6 py-4">
-          <div className="text-lg font-medium tracking-tight text-foreground">Hi, I&apos;m Sameer</div>
+          <div className="text-lg font-medium tracking-tight text-foreground">
+            Hi, I&apos;m Sameer
+          </div>
           <div className="text-xs text-foreground-secondary">Passionate engineer from India.</div>
         </div>
         <div className="flex flex-col gap-3 border-b border-border px-6 py-6">

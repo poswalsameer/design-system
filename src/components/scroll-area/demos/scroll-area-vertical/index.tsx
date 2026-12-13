@@ -1,10 +1,34 @@
 import { ScrollArea } from "@/components/scroll-area/(index)"
 
 const skills = [
-  "React.js", "Next.js", "JavaScript", "TypeScript", "Node.js", "Express.js", "Tailwind",
-  "ShadCN", "Python", "Golang", "GCP", "Serverless", "Postgres", "MongoDB", "LangChain",
-  "LangGraph", "WebSockets", "Docker", "Zustand", "Jotai", "React Native", "FastAPI",
-  "Firebase", "AWS", "Vercel", "Netlify", "Expo", "Git",
+  "React.js",
+  "Next.js",
+  "JavaScript",
+  "TypeScript",
+  "Node.js",
+  "Express.js",
+  "Tailwind",
+  "ShadCN",
+  "Python",
+  "Golang",
+  "GCP",
+  "Serverless",
+  "Postgres",
+  "MongoDB",
+  "LangChain",
+  "LangGraph",
+  "WebSockets",
+  "Docker",
+  "Zustand",
+  "Jotai",
+  "React Native",
+  "FastAPI",
+  "Firebase",
+  "AWS",
+  "Vercel",
+  "Netlify",
+  "Expo",
+  "Git",
 ]
 
 export default function ScrollAreaVertical() {

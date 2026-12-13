@@ -9,7 +9,10 @@ export function TypeScale() {
   ].join("\n")
 
   return (
-    <div data-md={markdown} className="flex flex-col divide-y divide-border-subtle border border-border">
+    <div
+      data-md={markdown}
+      className="flex flex-col divide-y divide-border-subtle border border-border"
+    >
       {TYPE_SCALE.map((row) => (
         <div key={row.name} className="grid gap-2 p-4 sm:grid-cols-[160px_1fr] sm:gap-6">
           <div className="flex flex-col gap-0.5">

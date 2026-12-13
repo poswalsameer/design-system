@@ -4,7 +4,13 @@ import { Switch } from "@/components/switch/(index)"
 const settings = [
   { id: "sounds", label: "Interface sounds", hint: "Clicks and window sounds", on: true },
   { id: "motion", label: "Reduce motion", hint: "Skip entrance animations", on: false },
-  { id: "beta", label: "Beta features", hint: "Unavailable on this plan", on: false, disabled: true },
+  {
+    id: "beta",
+    label: "Beta features",
+    hint: "Unavailable on this plan",
+    on: false,
+    disabled: true,
+  },
 ]
 
 export default function SwitchDefault() {

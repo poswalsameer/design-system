@@ -16,7 +16,9 @@ export function BlurInReplay() {
             key={line}
             className={cn(
               "animate-blur-in",
-              i === 0 ? "text-2xl font-medium tracking-tight text-foreground" : "text-sm text-foreground-secondary"
+              i === 0
+                ? "text-2xl font-medium tracking-tight text-foreground"
+                : "text-sm text-foreground-secondary"
             )}
             style={{ animationDelay: `calc(var(--motion-stagger) * ${i * 2})` }}
           >

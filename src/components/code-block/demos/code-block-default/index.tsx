@@ -12,7 +12,8 @@ export default function CodeBlockDefault() {
     <div className="flex w-full max-w-xl flex-col gap-4">
       <CodeBlock code={code} lang="tsx" title="components/hero.tsx" showLineNumbers />
       <p className="text-sm text-foreground-secondary">
-        Inline: call <InlineCode>toast()</InlineCode> after mounting <InlineCode>{"<Toaster />"}</InlineCode>.
+        Inline: call <InlineCode>toast()</InlineCode> after mounting{" "}
+        <InlineCode>{"<Toaster />"}</InlineCode>.
       </p>
     </div>
   )

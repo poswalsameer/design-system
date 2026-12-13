@@ -20,8 +20,7 @@ const buttonVariants = cva(
         outline:
           "border border-border bg-transparent text-foreground hover:border-border-strong hover:bg-surface-subtle",
         ghost: "text-muted-foreground hover:bg-surface-subtle hover:text-foreground",
-        destructive:
-          "bg-danger-solid text-danger-solid-foreground hover:bg-danger-solid/90",
+        destructive: "bg-danger-solid text-danger-solid-foreground hover:bg-danger-solid/90",
         link: "text-foreground underline decoration-subtle-foreground underline-offset-2 hover:decoration-foreground",
       },
       size: {
@@ -32,9 +31,7 @@ const buttonVariants = cva(
         "icon-sm": "size-8 active:scale-(--press-scale-icon)",
       },
     },
-    compoundVariants: [
-      { variant: "link", class: "h-auto px-0 active:scale-100" },
-    ],
+    compoundVariants: [{ variant: "link", class: "h-auto px-0 active:scale-100" }],
     defaultVariants: {
       variant: "primary",
       size: "md",

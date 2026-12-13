@@ -17,7 +17,11 @@ export const BUTTON_DOC: ComponentDoc = {
     "Use `asChild` to render a link that looks like a button.",
   ],
   props: [
-    { prop: "variant", values: "primary · secondary · outline · ghost · destructive · link", default: "primary" },
+    {
+      prop: "variant",
+      values: "primary · secondary · outline · ghost · destructive · link",
+      default: "primary",
+    },
     { prop: "size", values: "sm · md · lg · icon · icon-sm", default: "md" },
     { prop: "asChild", values: "boolean", default: "false" },
   ],

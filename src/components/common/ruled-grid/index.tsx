@@ -4,7 +4,12 @@ import { cn } from "@/helpers/cn"
 
 type Columns = 1 | 2 | 3 | 5
 
-const COLS: Record<Columns, string> = { 1: "grid-cols-1", 2: "grid-cols-2", 3: "grid-cols-3", 5: "grid-cols-5" }
+const COLS: Record<Columns, string> = {
+  1: "grid-cols-1",
+  2: "grid-cols-2",
+  3: "grid-cols-3",
+  5: "grid-cols-5",
+}
 const SM_COLS: Record<Columns, string> = {
   1: "sm:grid-cols-1",
   2: "sm:grid-cols-2",
@@ -31,16 +36,20 @@ export function RuledGrid({
   /** Markdown for "Copy as .md" (grids don't convert cleanly on their own). */
   md?: string
 }) {
-  const items = React.Children.toArray(children)
+  // toArray gives every element a stable key (its own, or one derived from its position in the JSX).
+  const items = React.Children.toArray(children).filter(React.isValidElement)
   const fillers = (columns: number) => (columns - (items.length % columns)) % columns
   const base = fillers(cols)
   const sm = fillers(smCols)
   const cell = "border-r border-b border-border"
 
   return (
-    <div data-md={md} className={cn("grid border-t border-l border-border", COLS[cols], SM_COLS[smCols], className)}>
-      {items.map((child, i) => (
-        <div key={i} className={cn(cell, "[&>*]:h-full")}>
+    <div
+      data-md={md}
+      className={cn("grid border-t border-l border-border", COLS[cols], SM_COLS[smCols], className)}
+    >
+      {items.map((child) => (
+        <div key={child.key} className={cn(cell, "[&>*]:h-full")}>
           {child}
         </div>
       ))}

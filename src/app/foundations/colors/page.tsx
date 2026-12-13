@@ -31,12 +31,15 @@ export default function ColorsPage() {
         </div>
         <Table
           head={["Theme", "data-theme", "--background", "Mode"]}
-          rows={BACKGROUND_THEME_ROWS.map((row) => [
-            row.name,
-            <Mono key="attribute">{row.attribute}</Mono>,
-            <Mono key="background">{row.background}</Mono>,
-            row.mode,
-          ])}
+          rows={BACKGROUND_THEME_ROWS.map((row) => ({
+            key: row.name,
+            cells: [
+              row.name,
+              <Mono key="attribute">{row.attribute}</Mono>,
+              <Mono key="background">{row.background}</Mono>,
+              row.mode,
+            ],
+          }))}
         />
       </Section>
 
@@ -44,35 +47,43 @@ export default function ColorsPage() {
         <Section key={group.id} id={group.id} title={group.title} description={group.description}>
           <Table
             head={["Swatch", "Token", "Tailwind", "Dark", "Light", "Use"]}
-            rows={group.tokens.map((token) => [
-              <ColorSwatch key="swatch" token={token} />,
-              <Mono key="name">{token.name}</Mono>,
-              <Mono key="tw">{token.tw}</Mono>,
-              <span key="dark" className="font-mono text-xs whitespace-nowrap">
-                {token.dark}
-              </span>,
-              <span key="light" className="font-mono text-xs whitespace-nowrap">
-                {token.light}
-              </span>,
-              <span key="use" className="text-muted-foreground">
-                {token.use}
-              </span>,
-            ])}
+            rows={group.tokens.map((token) => ({
+              key: token.name,
+              cells: [
+                <ColorSwatch key="swatch" token={token} />,
+                <Mono key="name">{token.name}</Mono>,
+                <Mono key="tw">{token.tw}</Mono>,
+                <span key="dark" className="font-mono text-xs whitespace-nowrap">
+                  {token.dark}
+                </span>,
+                <span key="light" className="font-mono text-xs whitespace-nowrap">
+                  {token.light}
+                </span>,
+                <span key="use" className="text-muted-foreground">
+                  {token.use}
+                </span>,
+              ],
+            }))}
           />
         </Section>
       ))}
 
-      <Section id="in-use" title="Hierarchy in use" description="A work-experience entry, built from tokens only.">
+      <Section
+        id="in-use"
+        title="Hierarchy in use"
+        description="A work-experience entry, built from tokens only."
+      >
         <ExperienceEntry />
         <Prose>
           <ul>
             <li>
-              Never use raw <Mono>zinc-*</Mono> or <Mono>white</Mono> classes in product code. They break the white
-              theme.
+              Never use raw <Mono>zinc-*</Mono> or <Mono>white</Mono> classes in product code. They
+              break the white theme.
             </li>
             <li>
               The shadcn names (<Mono>bg-muted</Mono>, <Mono>bg-accent</Mono>, <Mono>bg-card</Mono>,{" "}
-              <Mono>bg-destructive</Mono>) are aliased, so stock shadcn components pick up the brand too.
+              <Mono>bg-destructive</Mono>) are aliased, so stock shadcn components pick up the brand
+              too.
             </li>
           </ul>
         </Prose>

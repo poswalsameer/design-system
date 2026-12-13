@@ -1,9 +1,5 @@
 import * as React from "react"
-import {
-  codeToHtml,
-  createCssVariablesTheme,
-  type BundledLanguage,
-} from "shiki"
+import { codeToHtml, createCssVariablesTheme, type BundledLanguage } from "shiki"
 
 import { cn } from "@/helpers/cn"
 import { CodeBlockCopyButton } from "@/components/code-block/copy-button"
@@ -83,10 +79,7 @@ function InlineCode({ className, ...props }: React.ComponentProps<"code">) {
   return (
     <code
       data-slot="inline-code"
-      className={cn(
-        "bg-surface px-1.5 py-0.5 font-mono text-[0.85em] text-foreground",
-        className
-      )}
+      className={cn("bg-surface px-1.5 py-0.5 font-mono text-[0.85em] text-foreground", className)}
       {...props}
     />
   )

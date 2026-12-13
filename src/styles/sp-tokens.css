@@ -23,12 +23,8 @@
   --subtle-foreground: #71717a; /* list markers, placeholders, hints (zinc-500) */
 
   /* ---------- Surfaces ---------- */
-  --surface: rgb(
-    161 161 170 / 0.15
-  ); /* zinc-400/15: badges, secondary buttons, hover fills */
-  --surface-subtle: rgb(
-    161 161 170 / 0.06
-  ); /* quiet hover on rows, cells, list items */
+  --surface: rgb(161 161 170 / 0.15); /* zinc-400/15: badges, secondary buttons, hover fills */
+  --surface-subtle: rgb(161 161 170 / 0.06); /* quiet hover on rows, cells, list items */
   --surface-hover: rgb(161 161 170 / 0.22);
   --surface-active: rgb(161 161 170 / 0.3);
   --popover: #18181b; /* tooltips, menus, dialogs, toasts */
@@ -85,11 +81,9 @@
 
   /* ---------- Typography ---------- */
   --font-family-sans:
-    var(--font-brand-sans, "Schibsted Grotesk"), ui-sans-serif, system-ui,
-    sans-serif;
+    var(--font-brand-sans, "Schibsted Grotesk"), ui-sans-serif, system-ui, sans-serif;
   --font-family-mono:
-    var(--font-brand-mono, "Geist Mono"), ui-monospace, SFMono-Regular, Menlo,
-    monospace;
+    var(--font-brand-mono, "Geist Mono"), ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* ---------- Shape ---------- */
   --radius: 0px; /* fixed. Corners are always square; this is not a customization point */
@@ -101,12 +95,7 @@
   /* Easing: enter/exit -> ease-out, on-screen movement -> ease-in-out, color -> ease. Never ease-in. */
   --motion-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --motion-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-  --motion-ease-drawer: cubic-bezier(
-    0.32,
-    0.72,
-    0,
-    1
-  ); /* sheets, drawers (iOS-like) */
+  --motion-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1); /* sheets, drawers (iOS-like) */
   /* Durations: UI stays under 300ms. Exits are faster than entrances. */
   --motion-duration-press: 100ms; /* press-in: feedback on pointer-down */
   --motion-duration-exit: 120ms; /* anything leaving */

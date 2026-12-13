@@ -34,7 +34,9 @@ export default function AlertVariants() {
       <Alert variant="danger">
         <CircleAlertIcon />
         <AlertTitle>Webhook failing</AlertTitle>
-        <AlertDescription>The last 12 deliveries returned 500. Check your endpoint.</AlertDescription>
+        <AlertDescription>
+          The last 12 deliveries returned 500. Check your endpoint.
+        </AlertDescription>
       </Alert>
     </div>
   )

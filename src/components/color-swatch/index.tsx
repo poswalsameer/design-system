@@ -20,5 +20,11 @@ export function ColorSwatch({ token }: { token: ColorToken }) {
     return <span data-md-ignore className="block size-8 border-2" style={{ borderColor: value }} />
   }
 
-  return <span data-md-ignore className="block size-8 border border-border" style={{ background: value }} />
+  return (
+    <span
+      data-md-ignore
+      className="block size-8 border border-border"
+      style={{ background: value }}
+    />
+  )
 }

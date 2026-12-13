@@ -11,7 +11,5 @@ export const AVATAR_DOC: ComponentDoc = {
     "Avatars are square, like everything else in the system. There is no circle option.",
     "Always pass a fallback of 1–2 initials.",
   ],
-  props: [
-    { prop: "size", values: "sm · md · lg", default: "md" },
-  ],
+  props: [{ prop: "size", values: "sm · md · lg", default: "md" }],
 }

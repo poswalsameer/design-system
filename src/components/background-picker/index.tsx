@@ -23,6 +23,7 @@ export function BackgroundPicker() {
           key={theme.id}
           type="button"
           data-theme-option={theme.id}
+          aria-label={`${theme.name} background`}
           aria-pressed={theme.id === DEFAULT_THEME}
           onClick={() => setTheme(theme.id)}
           className={cn(
@@ -32,13 +33,21 @@ export function BackgroundPicker() {
             "hover:border-border-strong hover:bg-surface-subtle aria-pressed:border-border-strong aria-pressed:bg-surface-subtle"
           )}
         >
-          <span className="block h-14 w-full border border-border" style={{ background: theme.value }} />
+          <span
+            className="block h-14 w-full border border-border"
+            style={{ background: theme.value }}
+          />
           <span className="flex flex-col gap-0.5">
             <span className="flex items-center justify-between gap-2 text-sm font-medium text-foreground">
               {theme.name}
-              <CheckIcon aria-hidden className="hidden size-3.5 text-muted-foreground group-aria-pressed:block" />
+              <CheckIcon
+                aria-hidden
+                className="hidden size-3.5 text-muted-foreground group-aria-pressed:block"
+              />
             </span>
-            <span className="font-mono text-xs text-muted-foreground">{theme.value.toLowerCase()}</span>
+            <span className="font-mono text-xs text-muted-foreground">
+              {theme.value.toLowerCase()}
+            </span>
           </span>
         </button>
       ))}

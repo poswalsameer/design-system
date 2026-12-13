@@ -17,7 +17,10 @@ export function Section({
   className?: string
 }) {
   return (
-    <section id={id} className={cn("flex flex-col gap-5 border-b border-border px-6 py-8", className)}>
+    <section
+      id={id}
+      className={cn("flex flex-col gap-5 border-b border-border px-6 py-8", className)}
+    >
       {(title || description) && (
         <div className="flex flex-col gap-1.5">
           {title && (

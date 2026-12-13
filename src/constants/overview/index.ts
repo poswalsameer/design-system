@@ -1,12 +1,30 @@
 import { SITE_URL } from "@/constants/site"
 
 export const PRINCIPLES: [title: string, body: string][] = [
-  ["Monochrome first", "Zinc neutrals with white type. The only 'brand color' is contrast, and status hues are kept for state."],
-  ["Always sharp", "Zero radius, everywhere, with no override. Corners are square, borders are 1px, and nothing is pill-shaped."],
-  ["Ruled, not boxed", "Structure comes from hairlines that divide a narrow column, not from cards and shadows."],
-  ["Tactile, quiet motion", "Controls press in (0.97 / 0.94), content blurs in, and nothing bounces."],
-  ["Themeable backgrounds", "Five backgrounds (Default, Olive, Black, Warm, White) run on the same components through semantic tokens."],
-  ["Tokens over values", "Product code never touches raw zinc. Everything goes through a semantic token so themes just work."],
+  [
+    "Monochrome first",
+    "Zinc neutrals with white type. The only 'brand color' is contrast, and status hues are kept for state.",
+  ],
+  [
+    "Always sharp",
+    "Zero radius, everywhere, with no override. Corners are square, borders are 1px, and nothing is pill-shaped.",
+  ],
+  [
+    "Ruled, not boxed",
+    "Structure comes from hairlines that divide a narrow column, not from cards and shadows.",
+  ],
+  [
+    "Tactile, quiet motion",
+    "Controls press in (0.97 / 0.94), content blurs in, and nothing bounces.",
+  ],
+  [
+    "Themeable backgrounds",
+    "Five backgrounds (Default, Olive, Black, Warm, White) run on the same components through semantic tokens.",
+  ],
+  [
+    "Tokens over values",
+    "Product code never touches raw zinc. Everything goes through a semantic token so themes just work.",
+  ],
 ]
 
 export const FONT_SNIPPET = `// fonts/index.ts

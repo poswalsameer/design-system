@@ -23,7 +23,9 @@ export function CopyMarkdown() {
       className="group/copy shrink-0 gap-1.5 px-2.5"
     >
       <span className="grid">
-        <span className={`${label} group-data-copied/copy:opacity-0 group-data-copied/copy:blur-[2px]`}>
+        <span
+          className={`${label} group-data-copied/copy:opacity-0 group-data-copied/copy:blur-[2px]`}
+        >
           <CopyIcon /> Copy as .md
         </span>
         <span

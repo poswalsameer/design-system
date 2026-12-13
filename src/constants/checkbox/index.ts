@@ -9,7 +9,7 @@ export const CHECKBOX_DOC: ComponentDoc = {
   demos: [{ name: "checkbox-default", title: "Default" }],
   guidelines: [
     "Always pair it with a Label. Clicking the label toggles the box.",
-    "Use `checked=\"indeterminate\"` for a parent of partially selected children.",
+    'Use `checked="indeterminate"` for a parent of partially selected children.',
     "For settings that apply instantly, use a Switch instead.",
   ],
 }

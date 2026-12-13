@@ -61,7 +61,13 @@ pnpm install
 pnpm dev              # docs site on localhost:3000
 pnpm registry:build   # regenerate public/r/*.json and public/tokens.css
 pnpm build            # registry + production build
+pnpm check            # format check + lint + typecheck (run before pushing)
 ```
+
+Linting is [oxlint](https://oxc.rs/docs/guide/usage/linter) (`.oxlintrc.json`): correctness rules are errors, suspicious
+and performance rules are warnings, and `pnpm lint` fails on any warning. Formatting is
+[oxfmt](https://oxc.rs/docs/guide/usage/formatter) (`.oxfmtrc.json`): no semicolons, double quotes, 100-character lines.
+Run `pnpm format` to format and `pnpm lint:fix` for auto-fixable lint issues.
 
 To add a component:
 

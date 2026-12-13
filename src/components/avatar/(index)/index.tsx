@@ -6,26 +6,22 @@ import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/helpers/cn"
 
-const avatarVariants = cva(
-  "relative flex shrink-0 overflow-hidden bg-surface select-none",
-  {
-    variants: {
-      size: {
-        sm: "size-8 text-[11px]",
-        md: "size-10 text-xs",
-        lg: "size-12 text-sm",
-      },
+const avatarVariants = cva("relative flex shrink-0 overflow-hidden bg-surface select-none", {
+  variants: {
+    size: {
+      sm: "size-8 text-[11px]",
+      md: "size-10 text-xs",
+      lg: "size-12 text-sm",
     },
-    defaultVariants: { size: "md" },
-  }
-)
+  },
+  defaultVariants: { size: "md" },
+})
 
 function Avatar({
   className,
   size,
   ...props
-}: React.ComponentProps<typeof AvatarPrimitive.Root> &
-  VariantProps<typeof avatarVariants>) {
+}: React.ComponentProps<typeof AvatarPrimitive.Root> & VariantProps<typeof avatarVariants>) {
   return (
     <AvatarPrimitive.Root
       data-slot="avatar"
@@ -35,10 +31,7 @@ function Avatar({
   )
 }
 
-function AvatarImage({
-  className,
-  ...props
-}: React.ComponentProps<typeof AvatarPrimitive.Image>) {
+function AvatarImage({ className, ...props }: React.ComponentProps<typeof AvatarPrimitive.Image>) {
   return (
     <AvatarPrimitive.Image
       data-slot="avatar-image"

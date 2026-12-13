@@ -3,7 +3,8 @@ import type { ComponentDoc } from "@/types/docs"
 export const SCROLL_AREA_DOC: ComponentDoc = {
   slug: "scroll-area",
   name: "Scroll area",
-  description: "A scroll container with a thin, square scrollbar that appears only when you need it.",
+  description:
+    "A scroll container with a thin, square scrollbar that appears only when you need it.",
   registry: "scroll-area",
   files: ["scroll-area/(index)/index.tsx"],
   demos: [

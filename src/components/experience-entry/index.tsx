@@ -10,11 +10,17 @@ export function ExperienceEntry() {
               at <span className="underline underline-offset-2">Referrush</span>
             </span>
           </h3>
-          <time className="text-xs whitespace-nowrap text-muted-foreground sm:text-sm">Jan 2025 – Present</time>
+          <time className="text-xs whitespace-nowrap text-muted-foreground sm:text-sm">
+            Jan 2025 – Present
+          </time>
         </div>
         <ul className="ml-4 flex list-outside list-disc flex-col gap-1.5 text-sm text-foreground-secondary marker:text-subtle-foreground">
-          <li className="pl-1 leading-relaxed">Owned the backend and serverless infrastructure for a referral SaaS.</li>
-          <li className="pl-1 leading-relaxed">Built a Pub/Sub order pipeline processing 1.5M orders a day.</li>
+          <li className="pl-1 leading-relaxed">
+            Owned the backend and serverless infrastructure for a referral SaaS.
+          </li>
+          <li className="pl-1 leading-relaxed">
+            Built a Pub/Sub order pipeline processing 1.5M orders a day.
+          </li>
         </ul>
       </div>
     </div>

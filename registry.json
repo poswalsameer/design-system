@@ -26,10 +26,7 @@
       "type": "registry:lib",
       "title": "cn helper",
       "description": "Merges class names with clsx and tailwind-merge. Used by every component.",
-      "dependencies": [
-        "clsx",
-        "tailwind-merge"
-      ],
+      "dependencies": ["clsx", "tailwind-merge"],
       "files": [
         {
           "path": "src/helpers/cn/index.ts",
@@ -42,9 +39,7 @@
       "name": "alert",
       "type": "registry:ui",
       "title": "Alert",
-      "dependencies": [
-        "class-variance-authority"
-      ],
+      "dependencies": ["class-variance-authority"],
       "registryDependencies": [
         "https://design.sameerposwal.in/r/cn.json",
         "https://design.sameerposwal.in/r/tokens.json"
@@ -61,10 +56,7 @@
       "name": "avatar",
       "type": "registry:ui",
       "title": "Avatar",
-      "dependencies": [
-        "radix-ui",
-        "class-variance-authority"
-      ],
+      "dependencies": ["radix-ui", "class-variance-authority"],
       "registryDependencies": [
         "https://design.sameerposwal.in/r/cn.json",
         "https://design.sameerposwal.in/r/tokens.json"
@@ -81,10 +73,7 @@
       "name": "badge",
       "type": "registry:ui",
       "title": "Badge",
-      "dependencies": [
-        "radix-ui",
-        "class-variance-authority"
-      ],
+      "dependencies": ["radix-ui", "class-variance-authority"],
       "registryDependencies": [
         "https://design.sameerposwal.in/r/cn.json",
         "https://design.sameerposwal.in/r/tokens.json"
@@ -101,10 +90,7 @@
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
-      "dependencies": [
-        "radix-ui",
-        "class-variance-authority"
-      ],
+      "dependencies": ["radix-ui", "class-variance-authority"],
       "registryDependencies": [
         "https://design.sameerposwal.in/r/cn.json",
         "https://design.sameerposwal.in/r/tokens.json"
@@ -121,9 +107,7 @@
       "name": "card",
       "type": "registry:ui",
       "title": "Card",
-      "dependencies": [
-        "class-variance-authority"
-      ],
+      "dependencies": ["class-variance-authority"],
       "registryDependencies": [
         "https://design.sameerposwal.in/r/cn.json",
         "https://design.sameerposwal.in/r/tokens.json"
@@ -140,10 +124,7 @@
       "name": "checkbox",
       "type": "registry:ui",
       "title": "Checkbox",
-      "dependencies": [
-        "radix-ui",
-        "lucide-react"
-      ],
+      "dependencies": ["radix-ui", "lucide-react"],
       "registryDependencies": [
         "https://design.sameerposwal.in/r/cn.json",
         "https://design.sameerposwal.in/r/tokens.json"
@@ -160,10 +141,7 @@
       "name": "code-block",
       "type": "registry:ui",
       "title": "Code block",
-      "dependencies": [
-        "shiki",
-        "lucide-react"
-      ],
+      "dependencies": ["shiki", "lucide-react"],
       "registryDependencies": [
         "https://design.sameerposwal.in/r/cn.json",
         "https://design.sameerposwal.in/r/tokens.json"
@@ -185,10 +163,7 @@
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",
-      "dependencies": [
-        "radix-ui",
-        "lucide-react"
-      ],
+      "dependencies": ["radix-ui", "lucide-react"],
       "registryDependencies": [
         "https://design.sameerposwal.in/r/cn.json",
         "https://design.sameerposwal.in/r/tokens.json"
@@ -222,9 +197,7 @@
       "name": "label",
       "type": "registry:ui",
       "title": "Label",
-      "dependencies": [
-        "radix-ui"
-      ],
+      "dependencies": ["radix-ui"],
       "registryDependencies": [
         "https://design.sameerposwal.in/r/cn.json",
         "https://design.sameerposwal.in/r/tokens.json"
@@ -241,9 +214,7 @@
       "name": "scroll-area",
       "type": "registry:ui",
       "title": "Scroll area",
-      "dependencies": [
-        "radix-ui"
-      ],
+      "dependencies": ["radix-ui"],
       "registryDependencies": [
         "https://design.sameerposwal.in/r/cn.json",
         "https://design.sameerposwal.in/r/tokens.json"
@@ -260,10 +231,7 @@
       "name": "select",
       "type": "registry:ui",
       "title": "Select",
-      "dependencies": [
-        "radix-ui",
-        "lucide-react"
-      ],
+      "dependencies": ["radix-ui", "lucide-react"],
       "registryDependencies": [
         "https://design.sameerposwal.in/r/cn.json",
         "https://design.sameerposwal.in/r/tokens.json"
@@ -297,9 +265,7 @@
       "name": "switch",
       "type": "registry:ui",
       "title": "Switch",
-      "dependencies": [
-        "radix-ui"
-      ],
+      "dependencies": ["radix-ui"],
       "registryDependencies": [
         "https://design.sameerposwal.in/r/cn.json",
         "https://design.sameerposwal.in/r/tokens.json"
@@ -316,9 +282,7 @@
       "name": "tabs",
       "type": "registry:ui",
       "title": "Tabs",
-      "dependencies": [
-        "radix-ui"
-      ],
+      "dependencies": ["radix-ui"],
       "registryDependencies": [
         "https://design.sameerposwal.in/r/cn.json",
         "https://design.sameerposwal.in/r/tokens.json"
@@ -335,10 +299,7 @@
       "name": "toast",
       "type": "registry:ui",
       "title": "Toast",
-      "dependencies": [
-        "sonner",
-        "lucide-react"
-      ],
+      "dependencies": ["sonner", "lucide-react"],
       "registryDependencies": [
         "https://design.sameerposwal.in/r/cn.json",
         "https://design.sameerposwal.in/r/tokens.json"
@@ -355,9 +316,7 @@
       "name": "tooltip",
       "type": "registry:ui",
       "title": "Tooltip",
-      "dependencies": [
-        "radix-ui"
-      ],
+      "dependencies": ["radix-ui"],
       "registryDependencies": [
         "https://design.sameerposwal.in/r/cn.json",
         "https://design.sameerposwal.in/r/tokens.json"

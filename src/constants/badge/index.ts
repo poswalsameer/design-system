@@ -13,7 +13,11 @@ export const BADGE_DOC: ComponentDoc = {
     "Pass `asChild` with an anchor to make a badge a link. It gets a hover state.",
   ],
   props: [
-    { prop: "variant", values: "default · solid · outline · success · warning · danger · info", default: "default" },
+    {
+      prop: "variant",
+      values: "default · solid · outline · success · warning · danger · info",
+      default: "default",
+    },
     { prop: "size", values: "sm · md", default: "md" },
     { prop: "asChild", values: "boolean", default: "false" },
   ],

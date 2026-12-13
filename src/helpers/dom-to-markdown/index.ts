@@ -6,7 +6,16 @@
  *   data-md-ignore     skip the subtree (live demos, decorative specimens)
  */
 
-const SKIP_TAGS = new Set(["SCRIPT", "STYLE", "SVG", "BUTTON", "NOSCRIPT", "TEMPLATE", "SUMMARY", "IMG"])
+const SKIP_TAGS = new Set([
+  "SCRIPT",
+  "STYLE",
+  "SVG",
+  "BUTTON",
+  "NOSCRIPT",
+  "TEMPLATE",
+  "SUMMARY",
+  "IMG",
+])
 
 type Ctx = { base: string }
 
@@ -34,9 +43,13 @@ function isBlock(el: Element) {
 
 /** The element's children as a single line of Markdown. */
 function inline(el: Element, ctx: Ctx) {
-  const content = Array.from(el.childNodes).map((c) => walk(c, ctx)).join("")
+  const content = Array.from(el.childNodes)
+    .map((c) => walk(c, ctx))
+    .join("")
   return collapse(content).trim()
 }
+
+const tableLine = (cells: string[]) => `| ${cells.join(" | ")} |`
 
 function table(el: HTMLTableElement, ctx: Ctx) {
   const rows = Array.from(el.rows).map((row) =>
@@ -46,8 +59,7 @@ function table(el: HTMLTableElement, ctx: Ctx) {
   // Drop columns that are empty in every row (e.g. visual swatches).
   const keep = rows[0].map((_, i) => rows.slice(1).some((r) => r[i]))
   const [head, ...body] = rows.map((r) => r.filter((_, i) => keep[i]))
-  const line = (cells: string[]) => `| ${cells.join(" | ")} |`
-  return `\n\n${[line(head), line(head.map(() => "---")), ...body.map(line)].join("\n")}\n\n`
+  return `\n\n${[tableLine(head), tableLine(head.map(() => "---")), ...body.map(tableLine)].join("\n")}\n\n`
 }
 
 function codeBlock(el: Element) {
@@ -79,7 +91,10 @@ function walk(node: Node, ctx: Ctx): string {
   const block = el.tagName === "DETAILS" ? true : isBlock(el)
   if (block === null) return ""
 
-  const children = () => Array.from(el.childNodes).map((c) => walk(c, ctx)).join("")
+  const children = () =>
+    Array.from(el.childNodes)
+      .map((c) => walk(c, ctx))
+      .join("")
 
   switch (el.tagName) {
     case "H1":

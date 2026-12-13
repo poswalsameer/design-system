@@ -7,7 +7,12 @@
     "registry:build": "shadcn build && cp src/styles/sp-tokens.css public/tokens.css",
     "build": "pnpm registry:build && next build",
     "start": "next start",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint --deny-warnings",
+    "lint:fix": "oxlint --fix",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",
@@ -26,6 +31,8 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
     "shadcn": "^4.24.1",
     "tailwindcss": "4.3.3",
     "typescript": "^5"

@@ -1,14 +1,14 @@
-import "@/styles/globals.css";
-import type { Metadata } from "next";
-import { Header } from "@/components/header";
-import { Footer } from "@/components/footer";
-import { Sidebar } from "@/components/sidebar";
-import { themeScript } from "@/functions/theme";
-import { DEFAULT_THEME } from "@/constants/theme";
-import { SITE_URL } from "@/constants/site";
-import { Toaster } from "@/components/toast/(index)";
-import { geistMono, schibstedGrotesk } from "@/fonts";
-import { TooltipProvider } from "@/components/tooltip/(index)";
+import "@/styles/globals.css"
+import type { Metadata } from "next"
+import { Header } from "@/components/header"
+import { Footer } from "@/components/footer"
+import { Sidebar } from "@/components/sidebar"
+import { themeScript } from "@/functions/theme"
+import { DEFAULT_THEME } from "@/constants/theme"
+import { SITE_URL } from "@/constants/site"
+import { Toaster } from "@/components/toast/(index)"
+import { geistMono, schibstedGrotesk } from "@/fonts"
+import { TooltipProvider } from "@/components/tooltip/(index)"
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -16,10 +16,9 @@ export const metadata: Metadata = {
     default: "Design System · Sameer Poswal",
     template: "%s · Sameer Poswal Design",
   },
-  description:
-    "Tokens, foundations and components shared across every Sameer Poswal project.",
+  description: "Tokens, foundations and components shared across every Sameer Poswal project.",
   icons: { icon: "/favicon.ico" },
-};
+}
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -48,5 +47,5 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </TooltipProvider>
       </body>
     </html>
-  );
+  )
 }

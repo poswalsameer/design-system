@@ -13,7 +13,13 @@ import { RuledGrid } from "@/components/common/ruled-grid"
 import { DocsHeader } from "@/components/common/docs-header"
 import { FOUNDATION_LINKS } from "@/constants/navigation"
 import { SubHeading } from "@/components/common/sub-heading"
-import { CSS_SNIPPET, FONT_SNIPPET, OVERVIEW_TAGS, PLAIN_CSS_SNIPPET, PRINCIPLES } from "@/constants/overview"
+import {
+  CSS_SNIPPET,
+  FONT_SNIPPET,
+  OVERVIEW_TAGS,
+  PLAIN_CSS_SNIPPET,
+  PRINCIPLES,
+} from "@/constants/overview"
 
 export default async function OverviewPage() {
   "use cache"
@@ -38,7 +44,11 @@ export default async function OverviewPage() {
       </DocsHeader>
 
       <Section id="principles" title="Principles">
-        <RuledGrid cols={1} smCols={2} md={PRINCIPLES.map(([title, body]) => `- **${title}**: ${body}`).join("\n")}>
+        <RuledGrid
+          cols={1}
+          smCols={2}
+          md={PRINCIPLES.map(([title, body]) => `- **${title}**: ${body}`).join("\n")}
+        >
           {PRINCIPLES.map(([title, body]) => (
             <div key={title} className="flex flex-col gap-1.5 p-5">
               <span className="text-base font-medium text-foreground">{title}</span>
@@ -57,8 +67,8 @@ export default async function OverviewPage() {
           <SubHeading>1. Install the tokens</SubHeading>
           <CodeBlock code={installCommand("tokens")} lang="bash" />
           <p className="text-xs text-muted-foreground">
-            Adds <Mono>styles/sp-tokens.css</Mono> (CSS variables) and <Mono>styles/sp-theme.css</Mono> (the
-            Tailwind mapping and keyframes).
+            Adds <Mono>styles/sp-tokens.css</Mono> (CSS variables) and{" "}
+            <Mono>styles/sp-theme.css</Mono> (the Tailwind mapping and keyframes).
           </p>
         </div>
         <div className="flex flex-col gap-3">
@@ -83,7 +93,9 @@ export default async function OverviewPage() {
         <RuledGrid
           cols={2}
           smCols={5}
-          md={FOUNDATION_LINKS.map((link) => `- [${link.title}](${SITE_URL}${link.href})`).join("\n")}
+          md={FOUNDATION_LINKS.map((link) => `- [${link.title}](${SITE_URL}${link.href})`).join(
+            "\n"
+          )}
         >
           {FOUNDATION_LINKS.map((link) => (
             <Link
@@ -101,9 +113,9 @@ export default async function OverviewPage() {
         <RuledGrid
           cols={2}
           smCols={3}
-          md={COMPONENT_DOCS.map((doc) => `- [${doc.name}](${SITE_URL}/components/${doc.slug}): ${doc.description}`).join(
-            "\n"
-          )}
+          md={COMPONENT_DOCS.map(
+            (doc) => `- [${doc.name}](${SITE_URL}/components/${doc.slug}): ${doc.description}`
+          ).join("\n")}
         >
           {COMPONENT_DOCS.map((doc) => (
             <Link
