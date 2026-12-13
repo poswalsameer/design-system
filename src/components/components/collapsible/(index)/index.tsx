@@ -56,7 +56,7 @@ function CollapsibleContent({
       className={cn(
         "overflow-hidden",
         "data-[state=closed]:invisible data-[state=closed]:h-0",
-        "data-[state=open]:animate-collapsible-down data-[state=closed]:animate-collapsible-up",
+        "data-[state=open]:animate-sp-collapsible-down data-[state=closed]:animate-sp-collapsible-up",
         "motion-reduce:data-[state=open]:animate-fade-in motion-reduce:data-[state=closed]:animate-none",
         className
       )}

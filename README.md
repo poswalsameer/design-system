@@ -56,11 +56,13 @@ pnpm dlx shadcn@latest add https://design.sameerposwal.in/r/button.json
 # with npm, use npx instead of pnpm dlx
 ```
 
-Then import the theme after Tailwind in `globals.css`:
+Then replace the theme `shadcn init` wrote into `globals.css`: delete its `:root`, `.dark` and `@theme inline` blocks, and import the system's theme after any other imports:
 
 ```css
 @import "tailwindcss";
-@import "../../styles/sp-theme.css";
+@import "tw-animate-css"; /* keep if shadcn init added it */
+@import "shadcn/tailwind.css"; /* keep if shadcn init added it */
+@import "../styles/sp-theme.css"; /* last, so the system's theme wins */
 ```
 
 Load the fonts with `next/font`, exposing them as `--font-brand-sans` (Schibsted Grotesk) and

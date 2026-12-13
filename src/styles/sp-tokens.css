@@ -10,7 +10,9 @@
  * white type, 1px ruled borders, translucent zinc surfaces, zero radius.
  */
 
-:root {
+/* html:root (not :root) so these win over a framework's default :root / .dark theme,
+   e.g. the one `shadcn init` writes, regardless of stylesheet order. */
+html:root {
   color-scheme: dark;
 
   /* ---------- Background ---------- */
@@ -142,19 +144,19 @@
 
 /* ---------- Background themes ---------- */
 
-[data-theme="olive"] {
+html[data-theme="olive"] {
   --background: #1d1d16;
 }
 
-[data-theme="black"] {
+html[data-theme="black"] {
   --background: #000000;
 }
 
-[data-theme="warm"] {
+html[data-theme="warm"] {
   --background: #131010;
 }
 
-[data-theme="white"] {
+html[data-theme="white"] {
   color-scheme: light;
 
   --background: #ffffff;

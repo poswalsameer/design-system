@@ -42,9 +42,13 @@ export default function RootLayout({ children }) {
   )
 }`
 
-export const CSS_SNIPPET = `/* styles/globals.css */
+export const CSS_SNIPPET = `/* src/app/globals.css */
 @import "tailwindcss";
-@import "./sp-theme.css";`
+@import "tw-animate-css";         /* keep if shadcn init added it */
+@import "shadcn/tailwind.css";    /* keep if shadcn init added it */
+@import "../styles/sp-theme.css"; /* last, so the system's theme wins */
+
+/* Delete the :root, .dark and @theme inline blocks shadcn init generated below */`
 
 export const PLAIN_CSS_SNIPPET = `<link rel="stylesheet" href="${SITE_URL}/tokens.css" />
 <html data-theme="white"> <!-- optional: zinc · olive · black · warm · white -->`

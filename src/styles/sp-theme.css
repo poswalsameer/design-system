@@ -99,11 +99,13 @@
   --animate-fade-in: sp-fade-in var(--motion-duration-modal) var(--motion-ease-out) both;
   --animate-fade-out: sp-fade-out var(--motion-duration-fast) var(--motion-ease-out) both;
   --animate-blur-in: sp-blur-in var(--motion-duration-enter) var(--motion-ease-out) both;
-  /* Height comes from Radix (--radix-collapsible-content-height). No fill mode: when the
+  /* Prefixed sp- so they never collide with tw-animate-css's collapsible-down/up.
+     Height comes from Radix (--radix-collapsible-content-height). No fill mode: when the
      animation ends, the element falls back to its resting state (auto height / collapsed). */
-  --animate-collapsible-down: sp-collapsible-down var(--motion-duration-expand)
+  --animate-sp-collapsible-down: sp-collapsible-down var(--motion-duration-expand)
     var(--motion-ease-in-out);
-  --animate-collapsible-up: sp-collapsible-up var(--motion-duration-collapse) var(--motion-ease-out);
+  --animate-sp-collapsible-up: sp-collapsible-up var(--motion-duration-collapse)
+    var(--motion-ease-out);
 
   /* Movement is multiplied by --motion-amount (1, or 0 under reduced motion). */
   @keyframes sp-pop-in {
@@ -239,7 +241,7 @@
  * comprehension); drop scale, rise, blur and press feedback.
  */
 @media (prefers-reduced-motion: reduce) {
-  :root {
+  html:root {
     --motion-amount: 0;
     --press-scale: 1;
     --press-scale-icon: 1;

@@ -21,8 +21,13 @@ export function QuickStart() {
         </p>
       </div>
       <div className="flex flex-col gap-3">
-        <SubHeading>2. Import the theme after Tailwind</SubHeading>
+        <SubHeading>2. Replace shadcn's default theme with this one</SubHeading>
         <CodeBlock code={CSS_SNIPPET} lang="css" />
+        <p className="text-xs text-muted-foreground">
+          <Mono>shadcn init</Mono> writes its own theme into <Mono>globals.css</Mono>. Delete its{" "}
+          <Mono>:root</Mono>, <Mono>.dark</Mono> and <Mono>@theme inline</Mono> blocks, and import{" "}
+          <Mono>sp-theme.css</Mono> after any other imports.
+        </p>
       </div>
       <div className="flex flex-col gap-3">
         <SubHeading>3. Load the fonts</SubHeading>

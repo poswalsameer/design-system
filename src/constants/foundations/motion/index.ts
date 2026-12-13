@@ -84,7 +84,7 @@ export const ANIMATION_UTILITIES: AnimationUtility[] = [
   { utility: "animate-dialog-in / -out", effect: "Dialogs: 240ms in, 150ms out, from the center" },
   { utility: "animate-fade-in / -out", effect: "Overlays and scrims: 240ms in, 150ms out" },
   {
-    utility: "animate-collapsible-down / -up",
+    utility: "animate-sp-collapsible-down / -up",
     effect:
       "Collapsible (and Code block's collapsible option): height and opacity, 240ms ease-in-out open, 180ms ease-out close",
   },

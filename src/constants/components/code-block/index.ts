@@ -11,7 +11,7 @@ export const CODE_BLOCK_DOC: ComponentDoc = {
     { name: "code-block-collapsible", title: "Collapsible" },
   ],
   guidelines: [
-    "`CodeBlock` is an async server component, so highlighting adds no client JS. The copy button is its only client part (plus Collapsible when `collapsible` is on).",
+    '`CodeBlock` highlights synchronously, so it works in any page with no `"use cache"` or `<Suspense>` needed, with or without Next.js Cache Components. Rendered on the server it adds no client JS beyond the copy button (and Collapsible when `collapsible` is on).',
     "Colors come from the `--code-*` tokens and follow the active background theme.",
     "Use `collapsible` for long files, configs and logs. It is built on the Collapsible component, which installs with it. The header is the toggle (the copy button never toggles), the chevron rotates, and the body opens to at most 480px and scrolls inside, so the open animation always travels the same distance.",
     "Opening takes 240ms with ease-in-out (it grows on screen); closing takes 180ms with ease-out (exits are faster). Under reduced motion it snaps open with a fade.",
@@ -19,7 +19,11 @@ export const CODE_BLOCK_DOC: ComponentDoc = {
   ],
   props: [
     { prop: "code", values: "string" },
-    { prop: "lang", values: "any Shiki language", default: "tsx" },
+    {
+      prop: "lang",
+      values: "tsx · ts · js · jsx · json · css · html · bash · markdown · text",
+      default: "tsx",
+    },
     { prop: "title", values: "string" },
     { prop: "showLineNumbers", values: "boolean", default: "false" },
     { prop: "copyable", values: "boolean", default: "true" },

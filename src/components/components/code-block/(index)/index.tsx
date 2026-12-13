@@ -1,5 +1,19 @@
 import * as React from "react"
-import { codeToHtml, createCssVariablesTheme, type BundledLanguage } from "shiki"
+import {
+  createCssVariablesTheme,
+  createHighlighterCoreSync,
+  type HighlighterCore,
+} from "shiki/core"
+import { createJavaScriptRegexEngine } from "shiki/engine/javascript"
+import bash from "shiki/langs/bash.mjs"
+import css from "shiki/langs/css.mjs"
+import htmlLang from "shiki/langs/html.mjs"
+import javascript from "shiki/langs/javascript.mjs"
+import json from "shiki/langs/json.mjs"
+import jsx from "shiki/langs/jsx.mjs"
+import markdown from "shiki/langs/markdown.mjs"
+import tsx from "shiki/langs/tsx.mjs"
+import typescript from "shiki/langs/typescript.mjs"
 
 import { cn } from "@/helpers/cn"
 import { CodeBlockCopyButton } from "../copy-button"
@@ -18,13 +32,70 @@ const theme = createCssVariablesTheme({
   fontStyle: true,
 })
 
-async function highlightCode(code: string, lang: BundledLanguage | "text" = "tsx") {
-  return codeToHtml(code, { lang, theme })
+/** Languages that highlight. Anything else renders as plain text; add a grammar here to support it. */
+type CodeBlockLang =
+  | "tsx"
+  | "typescript"
+  | "ts"
+  | "javascript"
+  | "js"
+  | "jsx"
+  | "json"
+  | "css"
+  | "html"
+  | "bash"
+  | "sh"
+  | "shell"
+  | "markdown"
+  | "md"
+  | "text"
+
+let highlighter: HighlighterCore | undefined
+
+/**
+ * Synchronous Shiki (JavaScript regex engine, grammars bundled up front), so CodeBlock
+ * is a plain component: no async, no "use cache" or <Suspense> needed, works with or
+ * without Next.js Cache Components. Created once, on first use.
+ */
+function getHighlighter() {
+  highlighter ??= createHighlighterCoreSync({
+    themes: [theme],
+    langs: [tsx, typescript, javascript, jsx, json, css, htmlLang, bash, markdown],
+    engine: createJavaScriptRegexEngine(),
+  })
+  return highlighter
+}
+
+/**
+ * Shiki's tokenizer reads `Date.now()` only to time itself. Under Cache Components,
+ * Next.js treats a clock read during prerender as request data and fails the build,
+ * so for this synchronous call the clock points at `performance` (Next's advice for
+ * timing). The output never depends on it, and the original is restored right after.
+ */
+function withMonotonicClock<T>(fn: () => T): T {
+  const now = Date.now
+  Date.now = () => performance.timeOrigin + performance.now()
+  try {
+    return fn()
+  } finally {
+    Date.now = now
+  }
+}
+
+function highlightCode(code: string, lang: CodeBlockLang = "tsx") {
+  const hl = getHighlighter()
+  const known = lang !== "text" && hl.getLoadedLanguages().includes(lang)
+  return withMonotonicClock(() =>
+    hl.codeToHtml(code, {
+      lang: known ? lang : "text",
+      theme: theme.name ?? "sp-css-variables",
+    })
+  )
 }
 
 type CodeBlockProps = {
   code: string
-  lang?: BundledLanguage | "text"
+  lang?: CodeBlockLang
   /** Shown in the header bar. Falls back to the language name. */
   title?: string
   showLineNumbers?: boolean
@@ -36,8 +107,8 @@ type CodeBlockProps = {
   className?: string
 }
 
-/** Server component: highlighting runs at render time, no client-side Shiki. */
-async function CodeBlock({
+/** Highlights at render time (on the server in RSC), with no client-side Shiki. */
+function CodeBlock({
   code,
   lang = "tsx",
   title,
@@ -47,7 +118,7 @@ async function CodeBlock({
   defaultOpen = false,
   className,
 }: CodeBlockProps) {
-  const html = await highlightCode(code.trimEnd(), lang)
+  const highlighted = highlightCode(code.trimEnd(), lang)
 
   if (collapsible) {
     return (
@@ -83,7 +154,7 @@ async function CodeBlock({
           </div>
           {/* Capped at 480px so the open animation always travels the same short distance. */}
           <CollapsibleContent>
-            <CodeBody html={html} className="max-h-[480px] overflow-y-auto" />
+            <CodeBody html={highlighted} className="max-h-[480px] overflow-y-auto" />
           </CollapsibleContent>
         </Collapsible>
       </figure>
@@ -108,19 +179,19 @@ async function CodeBlock({
             </span>
             {copyable && <CodeBlockCopyButton value={code} />}
           </figcaption>
-          <CodeBody html={html} />
+          <CodeBody html={highlighted} />
         </>
       ) : copyable ? (
         // No header: the copy button gets its own column beside the code, so long
         // lines scroll inside their area and never run underneath the button.
         <div className="flex items-start">
-          <CodeBody html={html} className="min-w-0 flex-1" />
+          <CodeBody html={highlighted} className="min-w-0 flex-1" />
           <div className="shrink-0 pt-3.5 pr-2">
             <CodeBlockCopyButton value={code} />
           </div>
         </div>
       ) : (
-        <CodeBody html={html} />
+        <CodeBody html={highlighted} />
       )}
     </figure>
   )
@@ -155,3 +226,4 @@ function InlineCode({ className, ...props }: React.ComponentProps<"code">) {
 }
 
 export { CodeBlock, InlineCode, highlightCode }
+export type { CodeBlockLang }
