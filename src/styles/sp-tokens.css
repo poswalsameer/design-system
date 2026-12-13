@@ -137,8 +137,8 @@ html:root {
   --code-token-parameter: #d4d4d8;
   --code-token-string: #a1a1aa;
   --code-token-string-expression: #a1a1aa;
-  --code-token-comment: #71717a;
-  --code-token-punctuation: #71717a;
+  --code-token-comment: #8b8b94;
+  --code-token-punctuation: #8b8b94;
   --code-token-link: #d4d4d8;
 }
 
@@ -188,10 +188,10 @@ html[data-theme="white"] {
   --primary-foreground: #ffffff;
   --primary-hover: #3f3f46;
 
-  --success: #16a34a;
-  --warning: #d97706;
-  --danger: #dc2626;
-  --info: #2563eb;
+  --success: #166534;
+  --warning: #92400e;
+  --danger: #b91c1c;
+  --info: #1d4ed8;
 
   --elevation-popover: 0 12px 32px -12px rgb(0 0 0 / 0.18);
 
@@ -202,7 +202,7 @@ html[data-theme="white"] {
   --code-token-parameter: #3f3f46;
   --code-token-string: #71717a;
   --code-token-string-expression: #71717a;
-  --code-token-comment: #a1a1aa;
-  --code-token-punctuation: #a1a1aa;
+  --code-token-comment: #71717a;
+  --code-token-punctuation: #71717a;
   --code-token-link: #3f3f46;
 }

@@ -44,7 +44,9 @@ function SelectTrigger({
       {...props}
     >
       {children}
-      <SelectPrimitive.Icon asChild>
+      {/* No asChild here: shadcn's CLI rewrites asChild on primitives to Base UI's
+          `render` prop in base-* projects, which Radix doesn't support. */}
+      <SelectPrimitive.Icon className="flex">
         <ChevronDownIcon className="text-muted-foreground transition-transform duration-150 ease-in-out group-data-[state=open]:rotate-180" />
       </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
