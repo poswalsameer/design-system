@@ -7,6 +7,7 @@ import { Sidebar } from "@/components/layout/sidebar"
 import { themeScript } from "@/functions/theme"
 import { DEFAULT_THEME } from "@/constants/theme"
 import { Analytics } from "@vercel/analytics/next"
+import { ClarityAnalytics } from "@/components/layout/clarity"
 import { geistMono, schibstedGrotesk } from "@/fonts"
 import { TooltipProvider } from "@/components/components/tooltip/(index)"
 
@@ -77,6 +78,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </div>
         </TooltipProvider>
         <Analytics />
+        <ClarityAnalytics />
       </body>
     </html>
   )
