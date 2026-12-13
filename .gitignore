@@ -43,3 +43,6 @@ next-env.d.ts
 # generated registry output
 /public/r
 /public/tokens.css
+
+# local editor settings
+/.zed
