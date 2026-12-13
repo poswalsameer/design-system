@@ -5,6 +5,7 @@ import { BADGE_DOC } from "@/constants/components/badge"
 import { BUTTON_DOC } from "@/constants/components/button"
 import { CARD_DOC } from "@/constants/components/card"
 import { CHECKBOX_DOC } from "@/constants/components/checkbox"
+import { COLLAPSIBLE_DOC } from "@/constants/components/collapsible"
 import { CODE_BLOCK_DOC } from "@/constants/components/code-block"
 import { DIALOG_DOC } from "@/constants/components/dialog"
 import { INPUT_DOC } from "@/constants/components/input"
@@ -25,6 +26,7 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
   BUTTON_DOC,
   CARD_DOC,
   CHECKBOX_DOC,
+  COLLAPSIBLE_DOC,
   CODE_BLOCK_DOC,
   DIALOG_DOC,
   INPUT_DOC,

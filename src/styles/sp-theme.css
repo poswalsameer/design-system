@@ -99,6 +99,11 @@
   --animate-fade-in: sp-fade-in var(--motion-duration-modal) var(--motion-ease-out) both;
   --animate-fade-out: sp-fade-out var(--motion-duration-fast) var(--motion-ease-out) both;
   --animate-blur-in: sp-blur-in var(--motion-duration-enter) var(--motion-ease-out) both;
+  /* Height comes from Radix (--radix-collapsible-content-height). No fill mode: when the
+     animation ends, the element falls back to its resting state (auto height / collapsed). */
+  --animate-collapsible-down: sp-collapsible-down var(--motion-duration-expand)
+    var(--motion-ease-in-out);
+  --animate-collapsible-up: sp-collapsible-up var(--motion-duration-collapse) var(--motion-ease-out);
 
   /* Movement is multiplied by --motion-amount (1, or 0 under reduced motion). */
   @keyframes sp-pop-in {
@@ -122,6 +127,28 @@
   @keyframes sp-fade-out {
     to {
       opacity: 0;
+    }
+  }
+  @keyframes sp-collapsible-down {
+    from {
+      height: 0;
+      opacity: 0;
+    }
+    to {
+      height: var(--radix-collapsible-content-height);
+      opacity: 1;
+    }
+  }
+  @keyframes sp-collapsible-up {
+    from {
+      height: var(--radix-collapsible-content-height);
+      opacity: 1;
+      visibility: visible;
+    }
+    to {
+      height: 0;
+      opacity: 0;
+      visibility: hidden;
     }
   }
   @keyframes sp-blur-in {

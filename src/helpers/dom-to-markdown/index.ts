@@ -64,7 +64,7 @@ function table(el: HTMLTableElement, ctx: Ctx) {
 
 function codeBlock(el: Element) {
   const lang = el.getAttribute("data-lang") ?? ""
-  const title = el.querySelector("figcaption")?.textContent?.trim()
+  const title = el.querySelector("figcaption, [data-code-title]")?.textContent?.trim()
   const code = (el.querySelector("pre")?.textContent ?? "").replace(/\n+$/, "")
   return `\n\n${title ? `\`${title}\`\n\n` : ""}\`\`\`${lang}\n${code}\n\`\`\`\n\n`
 }

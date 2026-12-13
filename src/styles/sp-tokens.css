@@ -106,6 +106,8 @@
   --motion-duration-modal: 240ms; /* dialogs and their overlay */
   --motion-duration-theme: 240ms; /* background theme cross-fade */
   --motion-duration-move: 180ms; /* on-screen movement: switch thumb */
+  --motion-duration-expand: 240ms; /* collapsible opening, with ease-in-out */
+  --motion-duration-collapse: 180ms; /* collapsible closing, faster, with ease-out */
   --motion-duration-enter: 400ms; /* one-off blur-fade entrances (hero, first load), never on navigation */
   --motion-stagger: 40ms; /* between staggered items (30-80ms band) */
   --motion-amount: 1; /* multiplies movement in keyframes; 0 under reduced motion */

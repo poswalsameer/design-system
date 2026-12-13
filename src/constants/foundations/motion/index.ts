@@ -28,6 +28,16 @@ export const MOTION_TOKENS: MotionToken[] = [
     value: "180ms",
     use: "On-screen movement (switch thumb), with ease-in-out",
   },
+  {
+    token: "--motion-duration-expand",
+    value: "240ms",
+    use: "Collapsible opening, with ease-in-out",
+  },
+  {
+    token: "--motion-duration-collapse",
+    value: "180ms",
+    use: "Collapsible closing, with ease-out",
+  },
   { token: "--motion-duration-modal", value: "240ms", use: "Dialogs and their overlay" },
   { token: "--motion-duration-theme", value: "240ms", use: "Background theme cross-fade" },
   {
@@ -73,6 +83,11 @@ export const ANIMATION_UTILITIES: AnimationUtility[] = [
   },
   { utility: "animate-dialog-in / -out", effect: "Dialogs: 240ms in, 150ms out, from the center" },
   { utility: "animate-fade-in / -out", effect: "Overlays and scrims: 240ms in, 150ms out" },
+  {
+    utility: "animate-collapsible-down / -up",
+    effect:
+      "Collapsible (and Code block's collapsible option): height and opacity, 240ms ease-in-out open, 180ms ease-out close",
+  },
   {
     utility: "animate-blur-in",
     effect: "One-off entrances: 400ms, 6px blur, 6px rise. Not for navigation or tab changes",

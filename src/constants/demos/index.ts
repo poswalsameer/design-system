@@ -9,6 +9,9 @@ import ButtonVariants from "@/components/components/button/demos/button-variants
 import CardDefault from "@/components/components/card/demos/card-default"
 import CardInteractive from "@/components/components/card/demos/card-interactive"
 import CheckboxDefault from "@/components/components/checkbox/demos/checkbox-default"
+import CollapsibleSettings from "@/components/components/collapsible/demos/collapsible-settings"
+import CollapsibleShowMore from "@/components/components/collapsible/demos/collapsible-show-more"
+import CodeBlockCollapsible from "@/components/components/code-block/demos/code-block-collapsible"
 import CodeBlockDefault from "@/components/components/code-block/demos/code-block-default"
 import DialogDefault from "@/components/components/dialog/demos/dialog-default"
 import DialogDestructive from "@/components/components/dialog/demos/dialog-destructive"
@@ -36,6 +39,9 @@ export const DEMOS: Record<string, ComponentType> = {
   "card-default": CardDefault,
   "card-interactive": CardInteractive,
   "checkbox-default": CheckboxDefault,
+  "collapsible-settings": CollapsibleSettings,
+  "collapsible-show-more": CollapsibleShowMore,
+  "code-block-collapsible": CodeBlockCollapsible,
   "code-block-default": CodeBlockDefault,
   "dialog-default": DialogDefault,
   "dialog-destructive": DialogDestructive,
