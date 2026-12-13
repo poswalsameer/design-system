@@ -1,11 +1,12 @@
 import "@/styles/globals.css"
 import type { Metadata } from "next"
+import { SITE_URL } from "@/constants/site"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { Sidebar } from "@/components/sidebar"
 import { themeScript } from "@/functions/theme"
 import { DEFAULT_THEME } from "@/constants/theme"
-import { SITE_URL } from "@/constants/site"
+import { Analytics } from "@vercel/analytics/next"
 import { Toaster } from "@/components/toast/(index)"
 import { geistMono, schibstedGrotesk } from "@/fonts"
 import { TooltipProvider } from "@/components/tooltip/(index)"
@@ -45,6 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </div>
           <Toaster />
         </TooltipProvider>
+        <Analytics />
       </body>
     </html>
   )
