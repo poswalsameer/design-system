@@ -1,5 +1,6 @@
 import Link from "next/link"
 
+import { NAV_GROUPS } from "@/constants/navigation"
 import { MobileNav } from "@/components/layout/mobile-nav"
 
 export function Header() {
@@ -18,7 +19,7 @@ export function Header() {
         >
           sameerposwal.in
         </a>
-        <MobileNav />
+        <MobileNav groups={NAV_GROUPS} />
       </div>
     </header>
   )

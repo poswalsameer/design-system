@@ -4,15 +4,19 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 
 import { cn } from "@/helpers/cn"
-import { NAV_GROUPS } from "@/constants/navigation"
+import type { NavGroup } from "@/types/navigation"
 
-/** The grouped page links, shared by the sidebar and the mobile menu. */
-export function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
+/**
+ * The grouped page links, shared by the sidebar and the mobile menu. `groups` comes
+ * from a server component, so only titles and hrefs reach the browser, not the
+ * full component docs that NAV_GROUPS is built from.
+ */
+export function NavLinks({ groups, onNavigate }: { groups: NavGroup[]; onNavigate?: () => void }) {
   const activePath = usePathname()
 
   return (
     <nav className="flex flex-col gap-6">
-      {NAV_GROUPS.map((group) => (
+      {groups.map((group) => (
         <div key={group.title} className="flex flex-col gap-1">
           <div className="px-3 pb-1 text-xs text-subtle-foreground">{group.title}</div>
           {group.items.map((item) => {

@@ -2,6 +2,7 @@
 
 import { MenuIcon, XIcon } from "lucide-react"
 
+import type { NavGroup } from "@/types/navigation"
 import { NavLinks } from "@/components/common/nav-links"
 import { ScrollArea } from "@/components/components/scroll-area/(index)"
 
@@ -12,7 +13,7 @@ const MENU_ID = "mobile-nav"
  * the browser handles open/close, Escape and click-outside, so there is no
  * React state. The body stops scrolling while it's open (see the layout).
  */
-export function MobileNav() {
+export function MobileNav({ groups }: { groups: NavGroup[] }) {
   return (
     <div className="md:hidden">
       <button
@@ -31,7 +32,10 @@ export function MobileNav() {
       >
         <ScrollArea className="h-full">
           <div className="px-3 py-6">
-            <NavLinks onNavigate={() => document.getElementById(MENU_ID)?.hidePopover()} />
+            <NavLinks
+              groups={groups}
+              onNavigate={() => document.getElementById(MENU_ID)?.hidePopover()}
+            />
           </div>
         </ScrollArea>
       </div>

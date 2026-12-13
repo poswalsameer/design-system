@@ -7,6 +7,7 @@ import { installCommand } from "@/helpers/registry"
 import { Section } from "@/components/common/section"
 import { Preview } from "@/components/common/preview"
 import { DocsHeader } from "@/components/common/docs-header"
+import { Toaster } from "@/components/components/toast/(index)"
 import { CodeBlock } from "@/components/components/code-block/(index)"
 import { Pager } from "@/components/components/component-page/pager"
 import { Guidelines } from "@/components/components/component-page/guidelines"
@@ -65,6 +66,9 @@ export function ComponentPage({ doc }: { doc: ComponentDoc }) {
       </Section>
 
       <Pager slug={doc.slug} />
+
+      {/* Only the Toast page fires toasts, so the toaster (and Sonner) isn't mounted site-wide. */}
+      {doc.slug === "toast" && <Toaster />}
     </>
   )
 }
