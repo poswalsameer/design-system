@@ -1,8 +1,6 @@
 import Link from "next/link"
 
 import { SITE_URL } from "@/constants/site"
-import { Mono } from "@/components/common/mono"
-import { Prose } from "@/components/common/prose"
 import { Section } from "@/components/common/section"
 import { RuledGrid } from "@/components/common/ruled-grid"
 import { COMPONENT_DOCS } from "@/constants/components/(index)"
@@ -28,12 +26,6 @@ export function ComponentLinks() {
           </Link>
         ))}
       </RuledGrid>
-      <Prose>
-        <p>
-          Every component is plain source you own. The CLI copies it into{" "}
-          <Mono>components/&lt;name&gt;/(index)/index.tsx</Mono>, and you can edit it from there.
-        </p>
-      </Prose>
     </Section>
   )
 }
