@@ -8,7 +8,7 @@ export default function ScrollAreaHorizontal() {
       <div className="flex w-max gap-3 p-4">
         {shots.map((label) => (
           <figure key={label} className="flex w-36 shrink-0 flex-col gap-2">
-            <div className="aspect-[4/3] w-full border border-border-subtle bg-skeleton" />
+            <div className="aspect-4/3 w-full border border-border-subtle bg-skeleton" />
             <figcaption className="text-xs text-muted-foreground">{label}</figcaption>
           </figure>
         ))}

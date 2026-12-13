@@ -101,20 +101,27 @@ async function CodeBlock({
       )}
     >
       {title !== undefined ? (
-        <figcaption className="flex h-10 items-center justify-between gap-4 border-b border-border pr-2 pl-4">
-          <span data-code-title className="truncate font-mono text-xs text-muted-foreground">
-            {title}
-          </span>
-          {copyable && <CodeBlockCopyButton value={code} />}
-        </figcaption>
-      ) : (
-        copyable && (
-          <div className="absolute top-2 right-2 z-10">
+        <>
+          <figcaption className="flex h-10 items-center justify-between gap-4 border-b border-border pr-2 pl-4">
+            <span data-code-title className="truncate font-mono text-xs text-muted-foreground">
+              {title}
+            </span>
+            {copyable && <CodeBlockCopyButton value={code} />}
+          </figcaption>
+          <CodeBody html={html} />
+        </>
+      ) : copyable ? (
+        // No header: the copy button gets its own column beside the code, so long
+        // lines scroll inside their area and never run underneath the button.
+        <div className="flex items-start">
+          <CodeBody html={html} className="min-w-0 flex-1" />
+          <div className="shrink-0 pt-3.5 pr-2">
             <CodeBlockCopyButton value={code} />
           </div>
-        )
+        </div>
+      ) : (
+        <CodeBody html={html} />
       )}
-      <CodeBody html={html} className={cn(title === undefined && copyable && "[&_.line]:pr-12")} />
     </figure>
   )
 }
@@ -125,10 +132,10 @@ function CodeBody({ html, className }: { html: string; className?: string }) {
     <div
       className={cn(
         "overflow-x-auto py-4 font-mono text-[13px] leading-6",
-        "[&_pre]:!bg-transparent [&_pre]:outline-none [&_code]:block [&_code]:w-max [&_code]:min-w-full",
+        "[&_pre]:bg-transparent! [&_pre]:outline-none [&_code]:block [&_code]:w-max [&_code]:min-w-full",
         "[&_.line]:inline-block [&_.line]:w-full [&_.line]:px-4",
-        "group-data-[line-numbers]/code:[&_code]:[counter-reset:line]",
-        "group-data-[line-numbers]/code:[&_.line]:before:mr-5 group-data-[line-numbers]/code:[&_.line]:before:inline-block group-data-[line-numbers]/code:[&_.line]:before:w-4 group-data-[line-numbers]/code:[&_.line]:before:text-right group-data-[line-numbers]/code:[&_.line]:before:text-subtle-foreground group-data-[line-numbers]/code:[&_.line]:before:content-[counter(line)] group-data-[line-numbers]/code:[&_.line]:before:[counter-increment:line]",
+        "group-data-line-numbers/code:[&_code]:[counter-reset:line]",
+        "group-data-line-numbers/code:[&_.line]:before:mr-5 group-data-line-numbers/code:[&_.line]:before:inline-block group-data-line-numbers/code:[&_.line]:before:w-4 group-data-line-numbers/code:[&_.line]:before:text-right group-data-line-numbers/code:[&_.line]:before:text-subtle-foreground group-data-line-numbers/code:[&_.line]:before:content-[counter(line)] group-data-line-numbers/code:[&_.line]:before:[counter-increment:line]",
         className
       )}
       dangerouslySetInnerHTML={{ __html: html }}

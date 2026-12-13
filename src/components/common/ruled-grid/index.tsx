@@ -49,7 +49,7 @@ export function RuledGrid({
       className={cn("grid border-t border-l border-border", COLS[cols], SM_COLS[smCols], className)}
     >
       {items.map((child) => (
-        <div key={child.key} className={cn(cell, "[&>*]:h-full")}>
+        <div key={child.key} className={cn(cell, "*:h-full")}>
           {child}
         </div>
       ))}

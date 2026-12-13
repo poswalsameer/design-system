@@ -35,7 +35,7 @@ function SelectTrigger({
         "data-[size=md]:h-9 data-[size=sm]:h-8 data-[size=sm]:text-xs",
         "transition-colors outline-none",
         "hover:border-border-strong focus-visible:border-ring data-[state=open]:border-ring",
-        "data-[placeholder]:text-subtle-foreground aria-invalid:border-danger",
+        "data-placeholder:text-subtle-foreground aria-invalid:border-danger",
         "disabled:cursor-not-allowed disabled:opacity-50",
         "*:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-2",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
@@ -102,8 +102,8 @@ function SelectItem({
       data-slot="select-item"
       className={cn(
         "relative flex h-8 w-full cursor-pointer items-center gap-2 pr-8 pl-2 text-sm text-foreground-secondary outline-none select-none",
-        "data-[highlighted]:bg-surface-subtle data-[highlighted]:text-foreground data-[state=checked]:text-foreground",
-        "data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+        "data-highlighted:bg-surface-subtle data-highlighted:text-foreground data-[state=checked]:text-foreground",
+        "data-disabled:pointer-events-none data-disabled:opacity-50",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}

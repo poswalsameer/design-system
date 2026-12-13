@@ -39,10 +39,10 @@ function Toaster({ toastOptions, ...props }: ToasterProps) {
           title: "leading-5 font-medium text-foreground",
           description: "leading-5 text-muted-foreground",
           icon: "mt-0.5 flex size-4 shrink-0 items-center justify-center text-foreground",
-          success: "[&_[data-icon]]:text-success",
-          info: "[&_[data-icon]]:text-info",
-          warning: "[&_[data-icon]]:text-warning",
-          error: "[&_[data-icon]]:text-danger",
+          success: "**:data-icon:text-success",
+          info: "**:data-icon:text-info",
+          warning: "**:data-icon:text-warning",
+          error: "**:data-icon:text-danger",
           actionButton:
             "inline-flex h-7 shrink-0 cursor-pointer items-center bg-primary px-2.5 text-xs font-medium text-primary-foreground transition-press hover:bg-primary-hover active:scale-(--press-scale)",
           cancelButton:
